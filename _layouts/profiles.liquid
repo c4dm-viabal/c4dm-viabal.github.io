@@ -23,6 +23,12 @@ layout: page
         </div>
 
         <div class="clearfix">
+          {% if profile.name %}
+            <h3 style="font-weight: bold; margin-bottom: 0.25rem;">{{ profile.name }}</h3>
+          {% endif %}
+          {% if profile.role %}
+            <p style="color: var(--global-text-color-light); margin-bottom: 0.75rem;">{{ profile.role }}</p>
+          {% endif %}
           {% if profile.content %}
             {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}
             {{ profile_content | markdownify }}
