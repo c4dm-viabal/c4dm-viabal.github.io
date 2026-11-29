@@ -1,4 +1,7 @@
 ---
+title: "New paper in IEEE Transactions on Multimedia"
+image: /assets/img/viabal_rendering.png
+image_alt: "Spatial audio rendering software"
 layout: post
 date: 2026-08-19 13:47:00+0100
 inline: true

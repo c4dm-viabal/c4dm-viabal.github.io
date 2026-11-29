@@ -1,4 +1,7 @@
 ---
+title: "Welcome to VIABAL, Rashad Al-Dahiri!"
+image: /assets/img/ral-dahiri.png
+image_alt: "Rashad Al-Dahiri"
 layout: post
 date: 2026-01-05 10:00:00-0400
 inline: true

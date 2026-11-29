@@ -1,4 +1,7 @@
 ---
+title: "EPSRC New Investigator Award"
+image: /assets/img/publication_preview/HRTF_SONICOM.jpeg
+image_alt: "HRTF measurement in an anechoic chamber"
 layout: post
 date: 2026-06-1 15:59:00-0400
 inline: true

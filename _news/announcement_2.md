@@ -1,4 +1,7 @@
 ---
+title: "Fully funded PhD studentship in spatial hearing"
+image: /assets/img/turret.jpg
+image_alt: "Researchers in an anechoic chamber measuring HRTFs"
 layout: post
 date: 2025-08-19 15:59:00-0400
 inline: true

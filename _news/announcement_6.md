@@ -1,4 +1,7 @@
 ---
+title: "We're hiring a postdoc"
+image: /assets/img/HRTF_personalization.png
+image_alt: "A listener being aligned with laser guides for an HRTF measurement"
 layout: post
 date: 2026-11-18 16:00:00+0000
 inline: true
