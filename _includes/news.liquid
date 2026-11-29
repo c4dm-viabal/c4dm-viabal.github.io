@@ -17,6 +17,24 @@
   .news-cards .card-text p:last-child {
     margin-bottom: 0;
   }
+  .news-cards .card-text p,
+  .news-cards .card-text li,
+  .news-cards .card-text span,
+  .news-cards .card-text strong,
+  .news-cards .card-text em {
+    color: inherit;
+    font-size: inherit;
+  }
+  @media (min-width: 768px) {
+    .news-cards .news-cols-2 > .col {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+    .news-cards .news-cols-3 > .col {
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+  }
 </style>
 
 <div class="news news-cards projects">
@@ -28,7 +46,7 @@
     {% else %}
       {% assign news_limit = news_size %}
     {% endif %}
-    <div class="row row-cols-1 {% if include.limit %}row-cols-md-2{% else %}row-cols-md-3{% endif %}">
+    <div class="row row-cols-1 {% if include.limit %}row-cols-md-2 news-cols-2{% else %}row-cols-md-3 news-cols-3{% endif %}">
       {% for item in news limit: news_limit %}
         <div class="col">
           {% if item.inline %}
