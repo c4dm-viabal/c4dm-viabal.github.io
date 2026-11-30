@@ -306,15 +306,24 @@
             ></span>
           {% endif %}
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
+            {% capture gs_citations %}{% google_scholar_citations entry.scholar_userid entry.google_scholar_id %}{% endcapture %}
+            {% assign gs_citations = gs_citations | strip %}
             <a
               href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ entry.scholar_userid }}&citation_for_view={{ entry.scholar_userid }}:{{ entry.google_scholar_id }}"
               aria-label="Google Scholar link"
               role="button"
             >
-              <img
-                src="https://img.shields.io/badge/scholar-{% google_scholar_citations entry.scholar_userid entry.google_scholar_id %}-4285F4?logo=googlescholar&labelColor=beige"
-                alt="{% google_scholar_citations entry.scholar_userid entry.google_scholar_id %} Google Scholar citations"
-              >
+              {% if gs_citations != '' %}
+                <img
+                  src="https://img.shields.io/badge/scholar-{{ gs_citations }}-4285F4?logo=googlescholar&labelColor=beige"
+                  alt="{{ gs_citations }} Google Scholar citations"
+                >
+              {% else %}
+                <img
+                  src="https://img.shields.io/badge/scholar-view-4285F4?logo=googlescholar&labelColor=beige"
+                  alt="View on Google Scholar"
+                >
+              {% endif %}
             </a>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}
@@ -352,7 +361,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 
