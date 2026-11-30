@@ -13,6 +13,8 @@ social: false # includes social icons at the bottom of the page
 
 VIABAL is part of the [Centre for Digital Music](https://c4dm.eecs.qmul.ac.uk/) at [Queen Mary University of London](https://www.qmul.ac.uk/). We're a group of people united by an interest in spatial audio in all its guises. We perform research at the intersection of signal processing, machine learning, acoustics and perception.
 
+For more information about the team, for potential collaborations, or if you are interested in working with us, please email [a.hogg@qmul.ac.uk](mailto:a.hogg@qmul.ac.uk).
+
 <h2><a href="https://aidanhogg.uk/research-nia/" style="color: inherit">Featured project</a></h2>
 
 <div class="card" style="margin-bottom: 2rem; overflow: hidden;">

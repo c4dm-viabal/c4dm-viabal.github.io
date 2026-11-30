@@ -7,6 +7,31 @@ layout: default
       margin-top: 2.75rem;
       margin-bottom: 1rem;
     }
+    .partner-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .partner-logos a {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 90px;
+      padding: 1rem 1.25rem;
+      background-color: #fff;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.5rem;
+    }
+    .partner-logos a.partner-logo-dark {
+      background-color: #1f2a44;
+    }
+    .partner-logos img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
   </style>
   <header class="post-header">
     <h1 class="post-title">
@@ -70,6 +95,23 @@ layout: default
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
+
+    <!-- Partners and funders -->
+    <h2>Partners and funders</h2>
+    <div class="partner-logos">
+      <a href="https://www.ukri.org/councils/epsrc/" title="Engineering and Physical Sciences Research Council">
+        <img src="{{ '/assets/img/logos/epsrc.png' | relative_url }}" alt="EPSRC" loading="lazy">
+      </a>
+      <a href="https://www.imperial.ac.uk/" title="Imperial College London">
+        <img src="{{ '/assets/img/logos/imperial.jpg' | relative_url }}" alt="Imperial College London" loading="lazy">
+      </a>
+      <a href="https://www.eargym.world/" title="Eargym">
+        <img src="{{ '/assets/img/logos/eargym.png' | relative_url }}" alt="Eargym" loading="lazy">
+      </a>
+      <a href="https://c4dm.eecs.qmul.ac.uk/" class="partner-logo-dark" title="Centre for Digital Music">
+        <img src="{{ '/assets/img/logos/c4dm.png' | relative_url }}" alt="Centre for Digital Music" loading="lazy">
+      </a>
+    </div>
 
     <!-- Social -->
     {% if page.social %}
