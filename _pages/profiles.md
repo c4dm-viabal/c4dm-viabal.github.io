@@ -16,7 +16,7 @@ profiles:
     content: about_aidan.md
     image_circular: false # crops the image to make it circular
     more_info: >
-      <p>Eng:405, C4DM, EECS</p>
+      <p>ENG-405, C4DM, EECS</p>
       <p>Queen Mary University of London</p>
       <p>E1 4NS, UK</p>
   - align: left
@@ -26,7 +26,7 @@ profiles:
     content: about_johan.md
     image_circular: false # crops the image to make it circular
     more_info: >
-      <p>Eng:E108, C4DM, EECS</p>
+      <p>ENG-E108, C4DM, EECS</p>
       <p>Queen Mary University of London</p>
       <p>E1 4NS, UK</p>
   - align: right
