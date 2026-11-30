@@ -2,6 +2,24 @@
 layout: page
 ---
 <div class="post">
+  <style>
+    .more-info-below {
+      display: none;
+      font-family: monospace;
+      margin-top: 0.75rem;
+    }
+    .more-info-below p {
+      margin: 0;
+    }
+    @media (max-width: 575.98px) {
+      .profile .more-info-side {
+        display: none;
+      }
+      .more-info-below {
+        display: block;
+      }
+    }
+  </style>
   <article>
     {% if page.profiles %}
       {% for profile in page.profiles %}
@@ -18,7 +36,7 @@ layout: page
             {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile.image %}
           {% endif %}
           {% if profile.more_info %}
-            <div class="more-info">{{ profile.more_info }}</div>
+            <div class="more-info more-info-side">{{ profile.more_info }}</div>
           {% endif %}
         </div>
 
@@ -34,6 +52,9 @@ layout: page
             {{ profile_content | markdownify }}
           {% else %}
             {{ content }}
+          {% endif %}
+          {% if profile.more_info %}
+            <div class="more-info-below">{{ profile.more_info }}</div>
           {% endif %}
         </div>
       {% endfor %}
