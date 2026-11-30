@@ -18,7 +18,7 @@ VIABAL is part of the [Centre for Digital Music](https://c4dm.eecs.qmul.ac.uk/) 
 <div class="card" style="margin-bottom: 2rem; overflow: hidden;">
   <div class="row" style="margin: 0;">
     <div class="col-sm-5" style="padding: 0;">
-      <img src="/assets/img/HRTF_personalization.png" alt="A listener being aligned with laser guides for an HRTF measurement" style="width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2;">
+      <img src="/assets/img/ear_mesh_featured.jpg" alt="A measured ear shape next to a fitted ear mesh, coloured by fitting error" style="width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2;">
     </div>
     <div class="col-sm-7" style="padding: 0;">
       <div class="card-body">
