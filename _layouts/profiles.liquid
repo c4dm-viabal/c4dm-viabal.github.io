@@ -25,7 +25,15 @@ layout: page
     .more-info-below p {
       margin: 0;
     }
+    @media (min-width: 576px) {
+      .post .profile {
+        width: 25%;
+      }
+    }
     @media (max-width: 575.98px) {
+      .post .profile img {
+        max-width: 240px;
+      }
       .profile .more-info-side {
         display: none;
       }
