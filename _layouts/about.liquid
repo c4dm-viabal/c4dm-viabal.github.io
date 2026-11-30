@@ -18,14 +18,12 @@ layout: default
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 90px;
-      padding: 1rem 1.25rem;
-      background-color: #fff;
-      border: 1px solid var(--global-divider-color);
+      height: 80px;
+      padding: 0.5rem 1rem;
       border-radius: 0.5rem;
     }
-    .partner-logos a.partner-logo-dark {
-      background-color: #1f2a44;
+    html[data-theme='dark'] .partner-logos a {
+      background-color: #fff;
     }
     .partner-logos img {
       max-height: 100%;
@@ -108,7 +106,7 @@ layout: default
       <a href="https://www.eargym.world/" title="Eargym">
         <img src="{{ '/assets/img/logos/eargym.png' | relative_url }}" alt="Eargym" loading="lazy">
       </a>
-      <a href="https://c4dm.eecs.qmul.ac.uk/" class="partner-logo-dark" title="Centre for Digital Music">
+      <a href="https://c4dm.eecs.qmul.ac.uk/" title="Centre for Digital Music">
         <img src="{{ '/assets/img/logos/c4dm.png' | relative_url }}" alt="Centre for Digital Music" loading="lazy">
       </a>
     </div>
