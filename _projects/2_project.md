@@ -4,7 +4,7 @@ title: HRTF Upsampling
 description: Machine-learning methods and international benchmarking for efficient personalised HRTF measurement
 img: assets/img/viabal_acquisition.png
 importance: 1
-category: work
+category: current
 ---
 
 Personalised head-related transfer functions (HRTFs) can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. My research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
