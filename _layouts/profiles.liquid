@@ -22,6 +22,15 @@ layout: page
       display: none;
       margin-top: 0.75rem;
     }
+    .profile-links {
+      margin: -0.35rem 0 0.9rem;
+      font-size: 0.9rem;
+    }
+    .profile-links a {
+      display: inline-block;
+      margin-right: 1rem;
+      white-space: nowrap;
+    }
     .more-info-below p {
       margin: 0;
     }
@@ -68,6 +77,13 @@ layout: page
           {% endif %}
           {% if profile.role %}
             <p style="color: var(--global-text-color-light); margin-bottom: 0.75rem;">{{ profile.role }}</p>
+          {% endif %}
+          {% if profile.links %}
+            <p class="profile-links">
+              {% for link in profile.links %}
+                <a href="{{ link.url }}">{{ link.name }}</a>
+              {% endfor %}
+            </p>
           {% endif %}
           {% if profile.content %}
             {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}

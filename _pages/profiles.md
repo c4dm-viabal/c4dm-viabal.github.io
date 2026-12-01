@@ -14,6 +14,19 @@ profiles:
     role: Lecturer in Computer Science and VIABAL co-lead
     image: aidan_pic.jpg
     content: about_aidan.md
+    links:
+      - name: Email
+        url: mailto:a.hogg@qmul.ac.uk
+      - name: Website
+        url: https://aidanhogg.uk/
+      - name: Google Scholar
+        url: https://scholar.google.com/citations?user=XrScWlwAAAAJ
+      - name: ORCID
+        url: https://orcid.org/0000-0001-5501-7799
+      - name: GitHub
+        url: https://github.com/ahogg
+      - name: LinkedIn
+        url: https://www.linkedin.com/in/aothogg
     image_circular: false # crops the image to make it circular
     more_info: >
       <p>ENG-405, C4DM, EECS</p>
@@ -24,6 +37,19 @@ profiles:
     role: Lecturer in Audio Signal Processing and VIABAL co-lead
     image: jpauwels.jpg
     content: about_johan.md
+    links:
+      - name: Email
+        url: mailto:j.pauwels@qmul.ac.uk
+      - name: QMUL profile
+        url: https://www.qmul.ac.uk/eecs/people/profiles/pauwelsjohan.html
+      - name: Google Scholar
+        url: https://scholar.google.com/citations?user=2BitekMAAAAJ
+      - name: ORCID
+        url: https://orcid.org/0000-0002-5805-7144
+      - name: GitHub
+        url: https://github.com/jpauwels
+      - name: LinkedIn
+        url: https://www.linkedin.com/in/johan-pauwels
     image_circular: false # crops the image to make it circular
     more_info: >
       <p>ENG-E108, C4DM, EECS</p>
