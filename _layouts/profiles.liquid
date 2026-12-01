@@ -23,13 +23,23 @@ layout: page
       margin-top: 0.75rem;
     }
     .profile-links {
-      margin: -0.35rem 0 0.9rem;
-      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: -0.2rem 0 1rem;
     }
     .profile-links a {
-      display: inline-block;
-      margin-right: 1rem;
-      white-space: nowrap;
+      display: inline-flex;
+      width: 1.35rem;
+      height: 1.35rem;
+      color: var(--global-text-color-light);
+    }
+    .profile-links a:hover {
+      color: var(--global-theme-color);
+    }
+    .profile-links svg {
+      width: 100%;
+      height: 100%;
     }
     .more-info-below p {
       margin: 0;
@@ -79,11 +89,13 @@ layout: page
             <p style="color: var(--global-text-color-light); margin-bottom: 0.75rem;">{{ profile.role }}</p>
           {% endif %}
           {% if profile.links %}
-            <p class="profile-links">
+            <div class="profile-links">
               {% for link in profile.links %}
-                <a href="{{ link.url }}">{{ link.name }}</a>
+                <a href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}">
+                  {%- include profile_icon.liquid name=link.icon -%}
+                </a>
               {% endfor %}
-            </p>
+            </div>
           {% endif %}
           {% if profile.content %}
             {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}

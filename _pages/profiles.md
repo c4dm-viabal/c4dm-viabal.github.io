@@ -16,16 +16,22 @@ profiles:
     content: about_aidan.md
     links:
       - name: Email
+        icon: envelope
         url: mailto:a.hogg@qmul.ac.uk
       - name: Website
+        icon: globe
         url: https://aidanhogg.uk/
       - name: Google Scholar
+        icon: google-scholar
         url: https://scholar.google.com/citations?user=XrScWlwAAAAJ
       - name: ORCID
+        icon: orcid
         url: https://orcid.org/0000-0001-5501-7799
       - name: GitHub
+        icon: github
         url: https://github.com/ahogg
       - name: LinkedIn
+        icon: linkedin
         url: https://www.linkedin.com/in/aothogg
     image_circular: false # crops the image to make it circular
     more_info: >
@@ -39,16 +45,22 @@ profiles:
     content: about_johan.md
     links:
       - name: Email
+        icon: envelope
         url: mailto:j.pauwels@qmul.ac.uk
       - name: QMUL profile
+        icon: building-columns
         url: https://www.qmul.ac.uk/eecs/people/profiles/pauwelsjohan.html
       - name: Google Scholar
+        icon: google-scholar
         url: https://scholar.google.com/citations?user=2BitekMAAAAJ
       - name: ORCID
+        icon: orcid
         url: https://orcid.org/0000-0002-5805-7144
       - name: GitHub
+        icon: github
         url: https://github.com/jpauwels
       - name: LinkedIn
+        icon: linkedin
         url: https://www.linkedin.com/in/johan-pauwels
     image_circular: false # crops the image to make it circular
     more_info: >
