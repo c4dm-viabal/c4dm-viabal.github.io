@@ -11,7 +11,7 @@ profiles:
   # and create one content file for each profile inside _pages/
   - align: right
     name: Aidan Hogg
-    role: Lecturer in Computer Science and VIABAL co-lead
+    role: Senior Lecturer in Signal Processing and VIABAL co-lead
     image: aidan_pic.jpg
     content: about_aidan.md
     links:

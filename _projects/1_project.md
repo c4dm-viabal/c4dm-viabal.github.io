@@ -5,5 +5,5 @@ description: An EPSRC New Investigator Award developing spatial-hearing augmenta
 img: assets/img/ear_mesh_featured.jpg
 importance: 1
 category: current
-redirect: https://aidanhogg.uk/research-nia/
+redirect: https://aidanhogg.uk/spatial-hearing/
 ---

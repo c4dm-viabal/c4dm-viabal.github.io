@@ -15,7 +15,7 @@ VIABAL is part of the [Centre for Digital Music](https://c4dm.eecs.qmul.ac.uk/) 
 
 For more information about the team, for potential collaborations, or if you are interested in working with us, please email [a.hogg@qmul.ac.uk](mailto:a.hogg@qmul.ac.uk).
 
-<h2><a href="https://aidanhogg.uk/research-nia/" style="color: inherit">Featured project</a></h2>
+<h2><a href="https://aidanhogg.uk/spatial-hearing/" style="color: inherit">Featured project</a></h2>
 
 <div class="card" style="margin-bottom: 2rem; overflow: hidden;">
   <div class="row" style="margin: 0;">
@@ -27,7 +27,7 @@ For more information about the team, for potential collaborations, or if you are
         <h3 class="card-title" style="font-size: 1.15rem; font-weight: bolder;">Spatial Hearing Augmentation</h3>
         <p style="color: var(--global-text-color-light); font-size: 0.85rem; margin-bottom: 0.6rem;">EPSRC New Investigator Award, with Imperial College London and Eargym</p>
         <p style="color: var(--global-text-color-light); font-size: 0.9rem; font-weight: 300;">Exploring how enhanced spatial cues could help people with hearing loss locate sounds, follow conversations and stay aware of their surroundings. The project combines machine learning and auditory modelling to create HRTFs from virtual ear shapes that exaggerate directional cues, then tests whether listeners can learn to use them.</p>
-        <a href="https://aidanhogg.uk/research-nia/">Find out more →</a>
+        <a href="https://aidanhogg.uk/spatial-hearing/">Find out more →</a>
       </div>
     </div>
   </div>

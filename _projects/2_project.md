@@ -11,7 +11,7 @@ Personalised head-related transfer functions (HRTFs) can improve spatial localis
 
 This research has progressed from generative adversarial networks operating on spatial and spherical-harmonic representations, through denoising and autoencoder-based approaches, to spatially aware transformer architectures. The work considers not only spectral reconstruction accuracy, but also spatial consistency and perceptually relevant evaluation.
 
-I also played a central role in organising the [Listener Acoustic Personalisation Challenge 2024 (LAP24)](https://www.imperial.ac.uk/sonicom/lap-challenge/), serving as Chair of Website and Dissemination and contributing to the design, delivery and evaluation of its HRTF-upsampling task. LAP24 established an international benchmark through which algorithmic and machine-learning approaches could be compared using common datasets, metrics and perceptual evaluation.
+I was also chair of dissemination and Task 2 lead for the [Listener Acoustic Personalisation Challenge 2024 (LAP24)](https://www.imperial.ac.uk/sonicom/lap-challenge/): I led the implementation of its HRTF-upsampling task and evaluation framework, led the evaluation of the submissions, and co-chaired the challenge session at EUSIPCO 2024 with Michele Geronazzo, presenting the Task 2 results. LAP24 established an international benchmark through which algorithmic and machine-learning approaches could be compared using common datasets, metrics and perceptual evaluation.
 
 ## Selected publications
 
