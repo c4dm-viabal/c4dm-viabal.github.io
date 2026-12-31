@@ -5,7 +5,8 @@ permalink: /
 subtitle: Virtual, Immersive, Augmented & Binaural Audio Lab
 description: VIABAL, the Virtual, Immersive, Augmented & Binaural Audio Lab at Queen Mary University of London, researches spatial audio at the intersection of signal processing, machine learning, acoustics and perception.
 
-hero_image: /assets/img/turret.jpg
+hero_image: /assets/img/hero-chamber.webp
+hero_image_small: /assets/img/hero-chamber-1200.webp
 hero_alt: Researchers in the anechoic chamber with the loudspeaker turret
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"

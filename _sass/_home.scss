@@ -756,3 +756,28 @@ html[data-theme="dark"] .partner-logos a {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+// a paper without a picture: a green panel with the bars and its venue, so the card still lines up
+.publications .pub-noimg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 1.2rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #3d9a3c 0%, #1f6b2a 100%);
+  svg {
+    opacity: 0.9;
+  }
+  span {
+    color: #fff !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.35;
+    opacity: 0.95;
+  }
+}

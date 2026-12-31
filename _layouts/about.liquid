@@ -4,7 +4,14 @@ layout: default
 <div class="post vb-home">
   <!-- Hero: the lab photo, full width, with the lab's name over it -->
   <section class="vb-hero">
-    <img src="{{ page.hero_image | default: '/assets/img/turret.jpg' | relative_url }}" alt="{{ page.hero_alt }}" fetchpriority="high">
+    <img
+      src="{{ page.hero_image | default: '/assets/img/turret.jpg' | relative_url }}"
+      {% if page.hero_image_small %}
+        srcset="{{ page.hero_image_small | relative_url }} 1200w, {{ page.hero_image | relative_url }} 2048w" sizes="100vw"
+      {% endif %}
+      alt="{{ page.hero_alt }}"
+      fetchpriority="high"
+    >
     <div class="vb-hero-text">
       <div class="vb-hero-inner">
         <p class="vb-eyebrow">Queen Mary University of London</p>

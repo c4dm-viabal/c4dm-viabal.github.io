@@ -100,6 +100,16 @@
             alt=entry.preview
           %}
         {% endif %}
+      {% else %}
+        <!-- no picture for this paper: a VIABAL-green panel with the venue and year instead -->
+        <div class="pub-noimg" aria-hidden="true">
+          <svg viewBox="0 0 44 34" width="44" height="34">
+            <g fill="currentColor">
+              <rect x="0" y="18" width="6" height="16" rx="1" /><rect x="10" y="9" width="6" height="25" rx="1" /><rect x="19" y="16" width="6" height="18" rx="1" /><rect x="28" y="0" width="6" height="34" rx="1" /><rect x="38" y="26" width="6" height="8" rx="1" />
+            </g>
+          </svg>
+          <span>{{ pub_venue | strip_html | strip | truncate: 70 }} · {{ entry.year }}</span>
+        </div>
       {% endif %}
       <div class="pub-type">
         <span class="pub-type-pill">{{ pub_label }}</span>
