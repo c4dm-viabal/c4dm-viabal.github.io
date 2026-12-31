@@ -43,7 +43,7 @@ module Jekyll
     end
 
     def bust_css_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+      CacheDigester.new(file_name: file_name, directory: '_sass').digest!  # the Sass lives in _sass/ (the old path, assets/_sass, doesn't exist, so the hash never changed)
     end
   end
 end
