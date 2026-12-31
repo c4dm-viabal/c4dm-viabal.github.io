@@ -1,0 +1,474 @@
+// Home page (VIABAL): hero, research themes, featured project with the 3D ear and headphone demo, partner logos,
+// and the lab's name beside the logo in the header. Colours come from the theme variables so dark mode works.
+
+// Header: the lab's full name beside the logo
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+}
+.vb-brand-sub {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--global-divider-color);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  text-align: left;
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .vb-brand-sub {
+    display: none; // the full menu needs the room here
+  }
+}
+@media (max-width: 575.98px) {
+  .navbar-brand img {
+    height: 24px;
+  }
+  .vb-brand-sub {
+    margin-left: 9px;
+    padding-left: 9px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 350px) {
+  .vb-brand-sub {
+    display: none;
+  }
+}
+
+// Hero: full width, the lab's name over the photo
+body:has(.vb-hero) {
+  overflow-x: clip;
+}
+.vb-hero {
+  position: relative;
+  margin: -3rem calc(50% - 50vw) 0;
+  height: min(58vh, 500px);
+  min-height: 360px;
+  overflow: hidden;
+  background: #111;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 30%, rgba(5, 20, 10, 0.78) 100%);
+  }
+}
+.vb-hero-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  z-index: 2;
+  color: #fff;
+}
+.vb-hero-inner {
+  max-width: $max-content-width;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.vb-hero .vb-eyebrow {
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin: 0 0 0.6rem;
+}
+.vb-hero h1 {
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  margin: 0 0 1.3rem;
+  max-width: 720px;
+}
+.vb-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.vb-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+}
+.vb-btn-main {
+  background: var(--global-theme-color);
+  color: #fff !important;
+}
+.vb-btn-main:hover {
+  filter: brightness(1.08);
+}
+.vb-btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: #fff !important;
+}
+.vb-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 767.98px) {
+  .vb-hero {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: none;
+    img {
+      position: static;
+      height: 220px;
+    }
+    &::after {
+      display: none;
+    }
+  }
+  .vb-hero-text {
+    position: static;
+    color: var(--global-text-color);
+    padding-top: 1.3rem;
+  }
+  .vb-hero h1 {
+    color: var(--global-text-color);
+  }
+  .vb-hero .vb-eyebrow {
+    color: var(--global-theme-color);
+    opacity: 1;
+  }
+  .vb-btn-ghost {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color) !important;
+  }
+}
+
+// Intro
+.vb-home .vb-intro {
+  margin-top: 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+// Research themes
+.vb-themes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.vb-theme {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color) !important;
+  text-decoration: none !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.vb-theme:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 60, 20, 0.12);
+}
+.vb-theme-pic {
+  aspect-ratio: 4 / 3;
+  background: #f3f5f4;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &.vb-contain img {
+    object-fit: contain;
+    padding: 8px;
+  }
+}
+.vb-theme-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+.vb-theme-title {
+  font-weight: 500;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.vb-theme-text {
+  font-size: 0.86rem;
+  font-weight: 300;
+  color: var(--global-text-color-light);
+  margin-bottom: 10px;
+}
+.vb-theme-go {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--global-theme-color);
+}
+@media (max-width: 991.98px) {
+  .vb-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
+  .vb-themes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .vb-theme {
+    flex-direction: row;
+  }
+  .vb-theme-pic {
+    flex: none;
+    width: 108px;
+    aspect-ratio: auto;
+  }
+  .vb-theme-body {
+    padding: 12px 14px;
+  }
+  .vb-theme-text {
+    margin-bottom: 6px;
+  }
+}
+
+// Featured project: 3D ear + listening demo
+.vb-featured {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  margin-top: 2.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+}
+.vb-ear {
+  position: relative;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 42%, #fbfdfb 0%, #eaf3ec 70%, #e2eee5 100%);
+}
+.vb-ear-poster,
+.vb-ear model-viewer {
+  position: absolute;
+  inset: 7% 10% 9%;
+  width: 80%;
+  height: 84%;
+}
+.vb-ear-poster {
+  object-fit: contain;
+  transition: opacity 0.4s;
+}
+.vb-ear.vb-loaded .vb-ear-poster {
+  opacity: 0;
+}
+.vb-ear model-viewer {
+  background: transparent;
+  --poster-color: transparent;
+}
+.vb-ear-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #4f6b58;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: opacity 0.6s;
+  pointer-events: none;
+  opacity: 0;
+}
+.vb-ear.vb-loaded .vb-ear-hint {
+  opacity: 1;
+}
+.vb-ear .vb-ear-hint.vb-gone {
+  opacity: 0;
+}
+.vb-ear-credit {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 11px;
+  color: #7d8f83;
+}
+.vb-featured-body {
+  padding: 26px 30px;
+  h3 {
+    font-size: 1.45rem;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  p {
+    font-weight: 300;
+  }
+}
+.vb-tag {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  font-weight: 500 !important;
+  margin-bottom: 4px;
+}
+.vb-meta {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.vb-listen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 4px 0 6px;
+}
+.vb-listen-btn {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--global-theme-color);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  .vb-i-pause {
+    display: none;
+  }
+  &.vb-playing .vb-i-play {
+    display: none;
+  }
+  &.vb-playing .vb-i-pause {
+    display: block;
+  }
+}
+.vb-listen-btn:hover {
+  transform: scale(1.05);
+}
+.vb-listen-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  strong {
+    font-weight: 500;
+  }
+  span {
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+    font-weight: 300;
+  }
+}
+.vb-listen-bar {
+  height: 3px;
+  background: var(--global-divider-color);
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+  i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--global-theme-color);
+  }
+}
+.vb-credit {
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 10px;
+}
+html[data-theme="dark"] .vb-ear {
+  background: radial-gradient(circle at 50% 42%, #2b332e 0%, #1f2622 75%);
+}
+@media (max-width: 767.98px) {
+  .vb-featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vb-ear {
+    min-height: 300px;
+  }
+  .vb-featured-body {
+    padding: 20px;
+  }
+}
+
+// Partner logos: grey, in colour on hover (layout moved here from the old about layout's inline style)
+.vb-home article h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  a {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+  }
+  img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+html[data-theme="dark"] .partner-logos a {
+  background-color: #fff;
+}
+@media (max-width: 575.98px) {
+  .partner-logos a {
+    flex: 0 0 calc(50% - 0.5rem);
+    height: 64px;
+    padding: 0.5rem;
+  }
+}
+.vb-home h2.vb-center {
+  text-align: center;
+}
+.vb-home .partner-logos img {
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.2s, opacity 0.2s;
+}
+.vb-home .partner-logos a:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-theme,
+  .vb-listen-btn,
+  .vb-ear-poster,
+  .vb-ear-hint {
+    transition: none;
+  }
+}

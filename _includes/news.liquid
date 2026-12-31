@@ -55,7 +55,7 @@
     {% else %}
       {% assign news_limit = news_size %}
     {% endif %}
-    <div class="row row-cols-1 {% if include.limit %}row-cols-md-2 news-cols-2{% else %}row-cols-md-3 news-cols-3{% endif %}">
+    <div class="row row-cols-1 row-cols-md-3 news-cols-3">
       {% for item in news limit: news_limit %}
         <div class="col">
           {% if item.inline %}

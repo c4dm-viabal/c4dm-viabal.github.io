@@ -1,0 +1,22 @@
+# Research theme cards on the home page ("What we work on").
+# image: a file in assets/img/   contain: true for diagrams/figures (shown whole), false for photos (fill the card)
+- title: HRTF personalisation
+  text: Making binaural audio fit each listener, from sparse measurements to ear shape.
+  image: HRTF_personalization.png
+  contain: false
+  url: /publications/
+- title: Machine learning for spatial audio
+  text: Transformers, GANs and autoencoders for upsampling and denoising HRTFs.
+  image: publication_preview/hrtfformer_tmm_2026.png
+  contain: true
+  url: /publications/
+- title: Perception & evaluation
+  text: "Listening tests and challenges such as LAP24: do better numbers really sound better?"
+  image: publication_preview/lap24_perceptual_fa2026.jpg
+  contain: false
+  url: /publications/
+- title: Spatial audio in the real world
+  text: Work and visits with partners such as the Royal Opera House and Yamaha.
+  image: ROH_2024_control_room.jpg
+  contain: false
+  url: /news/

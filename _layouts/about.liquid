@@ -1,88 +1,63 @@
 ---
 layout: default
 ---
-<div class="post">
-  <style>
-    .post article h2 {
-      margin-top: 2.75rem;
-      margin-bottom: 1rem;
-    }
-    .partner-logos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .partner-logos a {
-      flex: 1 1 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 80px;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-    }
-    html[data-theme='dark'] .partner-logos a {
-      background-color: #fff;
-    }
-    @media (max-width: 575.98px) {
-      .partner-logos a {
-        flex: 0 0 calc(50% - 0.5rem);
-        height: 64px;
-        padding: 0.5rem;
-      }
-    }
-    .partner-logos img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-  </style>
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<div class="post vb-home">
+  <!-- Hero: the lab photo, full width, with the lab's name over it -->
+  <section class="vb-hero">
+    <img src="{{ page.hero_image | default: '/assets/img/turret.jpg' | relative_url }}" alt="{{ page.hero_alt }}" fetchpriority="high">
+    <div class="vb-hero-text">
+      <div class="vb-hero-inner">
+        <p class="vb-eyebrow">Queen Mary University of London</p>
+        <h1>{{ page.subtitle }}</h1>
+        <div class="vb-btns">
+          <a class="vb-btn vb-btn-main" href="#research">Our research</a>
+          <a class="vb-btn vb-btn-ghost" href="{{ '/publications/' | relative_url }}">Publications</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <article>
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+          {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid z-depth-1 rounded" alt=page.profile.image %}
         {% endif %}
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="vb-intro clearfix">{{ content }}</div>
+
+    <!-- Research themes (edit the list in _data/themes.yml) -->
+    {% if site.data.themes %}
+      <h2 id="research">What we work on</h2>
+      <div class="vb-themes">
+        {% for t in site.data.themes %}
+          <a class="vb-theme" href="{{ t.url | relative_url }}">
+            <span class="vb-theme-pic{% if t.contain %} vb-contain{% endif %}"
+              ><img src="{{ t.image | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy"
+            ></span>
+            <span class="vb-theme-body">
+              <span class="vb-theme-title">{{ t.title }}</span>
+              <span class="vb-theme-text">{{ t.text }}</span>
+              <span class="vb-theme-go">Find out more →</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Featured project, with the 3D ear and the headphone demo -->
+    {% include home_featured.liquid %}
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">Latest news</a>
       </h2>
       {% include news.liquid limit=true %}
-      <p><a href="{{ '/news/' | relative_url }}">See all news →</a></p>
+      <p><a href="{{ '/news/' | relative_url }}">All news →</a></p>
     {% endif %}
 
     <!-- Latest posts -->
@@ -102,7 +77,7 @@ layout: default
     {% endif %}
 
     <!-- Partners and funders -->
-    <h2>Partners and funders</h2>
+    <h2 class="vb-center">Partners and funders</h2>
     <div class="partner-logos">
       <a href="https://www.ukri.org/councils/epsrc/" title="Engineering and Physical Sciences Research Council">
         <img src="{{ '/assets/img/logos/epsrc.png' | relative_url }}" alt="EPSRC" loading="lazy">
@@ -122,7 +97,6 @@ layout: default
     {% if page.social %}
       <div class="social">
         <div class="contact-icons">{% include social.liquid %}</div>
-
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}
@@ -132,3 +106,7 @@ layout: default
     {% endif %}
   </article>
 </div>
+<script>
+  window.VIABAL_MODEL_VIEWER = '{{ '/assets/js/vendor/model-viewer.min.js' | relative_url }}';
+</script>
+<script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>

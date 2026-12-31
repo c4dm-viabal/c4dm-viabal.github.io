@@ -1,0 +1,48 @@
+<!-- Featured project: a 3D ear you can turn, and a short headphone demo -->
+<div class="vb-featured">
+  <div class="vb-ear" id="vb-ear-stage">
+    <img class="vb-ear-poster" src="{{ '/assets/img/ear-poster.png' | relative_url }}" alt="A 3D scan of a listener's ear" width="600" height="600">
+    <model-viewer
+      id="vb-ear"
+      data-src="{{ '/assets/models/ear.glb' | relative_url }}"
+      alt="A 3D scan of a listener's ear"
+      camera-controls
+      disable-zoom
+      disable-pan
+      interaction-prompt="none"
+      touch-action="pan-y"
+      camera-orbit="0deg 85deg auto"
+      min-camera-orbit="-45deg 65deg auto"
+      max-camera-orbit="45deg 105deg auto"
+      shadow-intensity="1"
+      shadow-softness="0.8"
+      exposure="0.8"
+      environment-image="neutral"
+      tone-mapping="neutral"
+    ></model-viewer>
+    <span class="vb-ear-hint" id="vb-ear-hint">Drag to turn</span>
+    <span class="vb-ear-credit">Ear scan: participant P0003</span>
+  </div>
+  <div class="vb-featured-body">
+    <p class="vb-tag">Featured project</p>
+    <h3>Spatial Hearing Augmentation</h3>
+    <p class="vb-meta">EPSRC New Investigator Award, with Imperial College London and Eargym</p>
+    <p>
+      Exploring how enhanced spatial cues could help people with hearing loss locate sounds, follow conversations and stay aware of their surroundings.
+    </p>
+    <div class="vb-listen">
+      <button class="vb-listen-btn" id="vb-listen-btn" type="button" aria-label="Play the spatial audio demo">
+        <svg class="vb-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg class="vb-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+      </button>
+      <div class="vb-listen-text">
+        <strong><i class="fa-solid fa-headphones" aria-hidden="true"></i> Listen with headphones</strong>
+        <span>A voice moving around your head, then near and far · 16 s</span>
+        <div class="vb-listen-bar"><i id="vb-listen-prog"></i></div>
+      </div>
+      <audio id="vb-listen-audio" src="{{ '/assets/audio/spatial-audio-demo.mp3' | relative_url }}" preload="none"></audio>
+    </div>
+    <p class="vb-credit">Audio: AXD, Imperial College London</p>
+    <a href="https://aidanhogg.uk/spatial-hearing/">Find out more →</a>
+  </div>
+</div>
