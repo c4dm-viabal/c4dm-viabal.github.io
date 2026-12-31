@@ -2,16 +2,16 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Find below a list of publications from VIABAL organised per year
+description: Publications from VIABAL, newest first. Use the filters to find papers by year, type, venue or author.
 nav: true
 nav_order: 4
 ---
 
 <!-- _pages/publications.md -->
 
-<!-- Bibsearch Feature -->
+<!-- Filters: year / type / venue / author, plus search -->
 
-{% include bib_search.liquid %}
+{% include pub_filters.liquid %}
 
 <div class="publications">
 

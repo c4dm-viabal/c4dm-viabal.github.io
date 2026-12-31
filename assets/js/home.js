@@ -4,7 +4,20 @@
   var stage = document.getElementById("vb-ear-stage");
   var mv = document.getElementById("vb-ear");
   var hint = document.getElementById("vb-ear-hint");
-  if (stage && mv) {
+  // without WebGL (hardware acceleration off, some locked-down machines) the 3D ear can't be drawn:
+  // keep the still picture instead of fading it out to an empty box
+  var hasWebGL = (function () {
+    try {
+      var c = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    } catch (e) {
+      return false;
+    }
+  })();
+  if (stage && mv && !hasWebGL) {
+    mv.parentNode.removeChild(mv);
+    if (hint) hint.parentNode.removeChild(hint);
+  } else if (stage && mv) {
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var touched = false,
       visible = false,
@@ -19,6 +32,9 @@
       document.head.appendChild(s);
       mv.setAttribute("src", mv.getAttribute("data-src"));
     };
+    mv.addEventListener("error", function () {
+      stage.classList.remove("vb-loaded");
+    });
     mv.addEventListener("load", function () {
       stage.classList.add("vb-loaded");
       setTimeout(function () {

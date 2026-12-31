@@ -1,0 +1,163 @@
+{% comment %}
+  Publication filters (All years / All types / All venues / All authors, plus a text search). The options are built
+  automatically from the entries on the page, so nothing here needs updating when papers are added to papers.bib.
+  Each entry carries data-year / data-type / data-venue / data-authors (set in _layouts/bib.liquid).
+{% endcomment %}
+<div class="pub-filters" id="pub-filters">
+  <select id="pub-filter-year" aria-label="Filter by year">
+    <option value="">All years</option>
+  </select>
+  <select id="pub-filter-type" aria-label="Filter by type">
+    <option value="">All types</option>
+  </select>
+  <select id="pub-filter-venue" aria-label="Filter by venue">
+    <option value="">All venues</option>
+  </select>
+  <select id="pub-filter-author" aria-label="Filter by author">
+    <option value="">All authors</option>
+  </select>
+  <input type="search" id="pub-filter-text" placeholder="Search titles, authors, venues…" aria-label="Search publications" autocomplete="off">
+  <button type="button" id="pub-filter-reset">Reset</button>
+</div>
+<p class="pub-count" id="pub-count" aria-live="polite"></p>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.publications .pub-tile'));
+    var items = tiles.map(function (t) {
+      return { tile: t, li: t.closest('li') || t };
+    });
+    var selYear = document.getElementById('pub-filter-year');
+    var selType = document.getElementById('pub-filter-type');
+    var selVenue = document.getElementById('pub-filter-venue');
+    var selAuthor = document.getElementById('pub-filter-author');
+    var txt = document.getElementById('pub-filter-text');
+    var count = document.getElementById('pub-count');
+    var typeOrder = ['Journal Articles', 'arXiv', 'Conferences', 'Book Chapters', 'Books', 'PhD Theses', 'Technical Reports', 'Other'];
+
+    function addOptions(select, values) {
+      values.forEach(function (v) {
+        var o = document.createElement('option');
+        o.value = v;
+        o.textContent = v;
+        select.appendChild(o);
+      });
+    }
+    function unique(arr) {
+      return arr.filter(function (v, i) {
+        return v && arr.indexOf(v) === i;
+      });
+    }
+    var lastName = function (n) {
+      var p = n.trim().split(/\s+/);
+      return p[p.length - 1].toLowerCase();
+    };
+
+    addOptions(
+      selYear,
+      unique(
+        items.map(function (i) {
+          return i.tile.dataset.year;
+        })
+      )
+        .sort()
+        .reverse()
+    );
+    addOptions(
+      selType,
+      unique(
+        items.map(function (i) {
+          return i.tile.dataset.type;
+        })
+      ).sort(function (a, b) {
+        return typeOrder.indexOf(a) - typeOrder.indexOf(b);
+      })
+    );
+    // Venues, grouped by type (Journal Articles, Conferences, ...) and sorted A-Z within each group
+    var venueGroups = {};
+    items.forEach(function (i) {
+      var v = (i.tile.dataset.venue || '').trim();
+      if (!v) return;
+      var g = i.tile.dataset.type || 'Other';
+      venueGroups[g] = venueGroups[g] || [];
+      if (venueGroups[g].indexOf(v) === -1) venueGroups[g].push(v);
+    });
+    Object.keys(venueGroups)
+      .sort(function (a, b) {
+        return typeOrder.indexOf(a) - typeOrder.indexOf(b);
+      })
+      .forEach(function (g) {
+        var og = document.createElement('optgroup');
+        og.label = g;
+        venueGroups[g]
+          .sort(function (a, b) {
+            return a.localeCompare(b);
+          })
+          .forEach(function (v) {
+            var o = document.createElement('option');
+            o.value = v;
+            o.textContent = v;
+            og.appendChild(o);
+          });
+        selVenue.appendChild(og);
+      });
+
+    var authors = [];
+    items.forEach(function (i) {
+      (i.tile.dataset.authors || '').split('|').forEach(function (a) {
+        a = a.trim();
+        if (a && authors.indexOf(a) === -1) authors.push(a);
+      });
+    });
+    authors.sort(function (a, b) {
+      return lastName(a).localeCompare(lastName(b)) || a.localeCompare(b);
+    });
+    addOptions(selAuthor, authors);
+
+    function apply() {
+      var y = selYear.value,
+        t = selType.value,
+        v = selVenue.value,
+        a = selAuthor.value,
+        q = txt.value.trim().toLowerCase();
+      var shown = 0;
+      items.forEach(function (i) {
+        var d = i.tile.dataset;
+        var ok =
+          (!y || d.year === y) &&
+          (!t || d.type === t) &&
+          (!v || (d.venue || '').trim() === v) &&
+          (!a || ('|' + d.authors + '|').indexOf('|' + a + '|') !== -1) &&
+          (!q || i.li.innerText.toLowerCase().indexOf(q) !== -1);
+        i.li.classList.toggle('pub-hidden', !ok);
+        if (ok) shown++;
+      });
+      // hide year headings whose entries are all hidden
+      document.querySelectorAll('.publications h2.bibliography').forEach(function (h) {
+        var ol = h.nextElementSibling;
+        while (ol && ol.tagName !== 'OL' && ol.tagName !== 'H2') ol = ol.nextElementSibling;
+        if (!ol || ol.tagName !== 'OL') return;
+        var visible = ol.querySelectorAll(':scope > li:not(.pub-hidden)').length;
+        h.classList.toggle('pub-hidden', visible === 0);
+        ol.classList.toggle('pub-hidden', visible === 0);
+      });
+      var noun = items.length === 1 ? ' publication' : ' publications';
+      count.textContent = shown === items.length ? items.length + noun : 'Showing ' + shown + ' of ' + items.length + noun;
+    }
+
+    [selYear, selType, selVenue, selAuthor].forEach(function (s) {
+      s.addEventListener('change', apply);
+    });
+    var timer;
+    txt.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(apply, 200);
+    });
+    document.getElementById('pub-filter-reset').addEventListener('click', function () {
+      selYear.value = selType.value = selVenue.value = selAuthor.value = '';
+      txt.value = '';
+      apply();
+    });
+    apply();
+  });
+</script>

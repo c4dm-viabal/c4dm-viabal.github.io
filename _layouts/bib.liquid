@@ -1,6 +1,67 @@
 ---
 ---
-<div class="row">
+{% comment %}
+  VIABAL: each publication is a card with data-* attributes for the year / type / venue / author filters
+  (_includes/pub_filters.liquid), a type label (Journal Article, Conference, ...) on the picture,
+  and extra link buttons: paper, demo, dataset, challenge (BibTeX fields of the same names).
+{% endcomment %}
+{%- case entry.type -%}
+  {%- when 'article' -%}
+    {%- assign pub_type = 'Journal Articles' -%}
+    {%- assign pub_label = 'Journal Article' -%}
+  {%- when 'inproceedings' -%}
+    {%- assign pub_type = 'Conferences' -%}
+    {%- assign pub_label = 'Conference' -%}
+  {%- when 'conference' -%}
+    {%- assign pub_type = 'Conferences' -%}
+    {%- assign pub_label = 'Conference' -%}
+  {%- when 'phdthesis' -%}
+    {%- assign pub_type = 'PhD Theses' -%}
+    {%- assign pub_label = 'PhD Thesis' -%}
+  {%- when 'techreport' -%}
+    {%- assign pub_type = 'Technical Reports' -%}
+    {%- assign pub_label = 'Technical Report' -%}
+  {%- when 'book' -%}
+    {%- assign pub_type = 'Books' -%}
+    {%- assign pub_label = 'Book' -%}
+  {%- when 'incollection' -%}
+    {%- assign pub_type = 'Book Chapters' -%}
+    {%- assign pub_label = 'Book Chapter' -%}
+  {%- else -%}
+    {%- if entry.arxiv -%}
+      {%- assign pub_type = 'arXiv' -%}
+      {%- assign pub_label = 'arXiv' -%}
+    {%- else -%}
+      {%- assign pub_type = 'Other' -%}
+      {%- assign pub_label = 'Other' -%}
+    {%- endif -%}
+{%- endcase -%}
+{%- case entry.type -%}
+  {%- when 'article' -%}
+    {%- assign pub_venue = entry.journal -%}
+  {%- when 'inproceedings', 'conference', 'incollection' -%}
+    {%- assign pub_venue = entry.booktitle -%}
+  {%- when 'phdthesis' -%}
+    {%- assign pub_venue = 'PhD thesis, ' | append: entry.school -%}
+  {%- when 'book' -%}
+    {%- assign pub_venue = entry.publisher -%}
+  {%- else -%}
+    {%- if entry.arxiv or entry.howpublished contains 'arXiv' -%}
+      {%- assign pub_venue = 'arXiv' -%}
+    {%- elsif entry.howpublished -%}
+      {%- assign pub_venue = entry.howpublished | remove: ' preprint' -%}
+    {%- else -%}
+      {%- assign pub_venue = entry.institution -%}
+    {%- endif -%}
+{%- endcase -%}
+{%- capture pub_authors -%}{%- for a in entry.author_array -%}{{ a.first }} {{ a.last }}{% unless forloop.last %}|{% endunless %}{%- endfor -%}{%- endcapture -%}
+<div
+  class="row pub-tile"
+  data-year="{{ entry.year }}"
+  data-type="{{ pub_type }}"
+  data-authors="{{ pub_authors | strip_html | escape }}"
+  data-venue="{{ pub_venue | strip_html | strip | escape }}"
+>
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
@@ -36,11 +97,13 @@
             path=entry_path
             sizes = "200px"
             class="preview z-depth-1 rounded"
-            zoomable=true
             alt=entry.preview
           %}
         {% endif %}
       {% endif %}
+      <div class="pub-type">
+        <span class="pub-type-pill">{{ pub_label }}</span>
+      </div>
     </div>
   {% endif %}
 
@@ -184,6 +247,13 @@
 
     <!-- Links/Buttons -->
     <div class="links">
+      {% if entry.paper %}
+        <a href="{{ entry.paper | replace: '—', '---' | replace: '–', '--' }}" class="btn btn-sm z-depth-0" role="button">
+          {%- if entry.type == 'phdthesis' or entry.type == 'mastersthesis' -%}Thesis{%- else -%}Paper{%- endif -%}
+        </a>
+      {% elsif entry.doi and entry.html == null and entry.pdf == null and entry.arxiv == null %}
+        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">Paper</a>
+      {% endif %}
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
@@ -198,14 +268,14 @@
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
-      {% if entry.html %}
+      {% if entry.html and entry.html != entry.paper %}
         {% if entry.html contains '://' %}
           <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
         {% else %}
           <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
         {% endif %}
       {% endif %}
-      {% if entry.pdf %}
+      {% if entry.pdf and entry.pdf != entry.paper %}
         {% if entry.pdf contains '://' %}
           <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
         {% else %}
@@ -229,6 +299,15 @@
       {% endif %}
       {% if entry.code %}
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+      {% endif %}
+      {% if entry.demo %}
+        <a href="{{ entry.demo | replace: '—', '---' | replace: '–', '--' }}" class="btn btn-sm z-depth-0" role="button">Demo</a>
+      {% endif %}
+      {% if entry.dataset %}
+        <a href="{{ entry.dataset | replace: '—', '---' | replace: '–', '--' }}" class="btn btn-sm z-depth-0" role="button">Dataset</a>
+      {% endif %}
+      {% if entry.challenge %}
+        <a href="{{ entry.challenge | replace: '—', '---' | replace: '–', '--' }}" class="btn btn-sm z-depth-0" role="button">Challenge</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}

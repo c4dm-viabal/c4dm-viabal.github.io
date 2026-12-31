@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% comment %}
+  One news item on its own page (files in _news/, with layout: news_item and inline: false).
+  Shows the picture from the "image" front matter above the text, then links to the previous and next items.
+{% endcomment %}
+<div class="post vb-news-item">
+  <header class="post-header">
+    <p class="vb-news-date">{{ page.date | date: '%-d %B %Y' }}</p>
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  <article class="post-content">
+    {% if page.image %}
+      <figure class="vb-news-figure">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+      </figure>
+    {% endif %}
+    {{ content }}
+  </article>
+
+  {% assign all_news = site.news | sort: 'date' %}
+  {% assign prev_item = null %}
+  {% assign next_item = null %}
+  {% for item in all_news %}
+    {% if item.url == page.url %}
+      {% assign prev_index = forloop.index0 | minus: 1 %}
+      {% assign next_index = forloop.index0 | plus: 1 %}
+      {% if prev_index >= 0 %}{% assign prev_item = all_news[prev_index] %}{% endif %}
+      {% if next_index < all_news.size %}{% assign next_item = all_news[next_index] %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  <nav class="vb-news-nav" aria-label="More news">
+    <div>
+      {% if prev_item %}
+        <a href="{{ prev_item.url | relative_url }}"><small>&laquo; Earlier</small>{{ prev_item.title }}</a>
+      {% endif %}
+    </div>
+    <div class="vb-news-nav-next">
+      {% if next_item %}
+        <a href="{{ next_item.url | relative_url }}"><small>Later &raquo;</small>{{ next_item.title }}</a>
+      {% endif %}
+    </div>
+  </nav>
+  <p><a href="{{ '/news/' | relative_url }}">&larr; All news</a></p>
+</div>

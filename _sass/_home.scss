@@ -17,10 +17,20 @@
   white-space: nowrap;
   text-align: left;
 }
+// The full menu needs room: the name shows beside the logo on phones/tablets (menu folded away) and on wide screens,
+// where the header is allowed to be wider than the page text; it hides in between
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .vb-brand-sub {
-    display: none; // the full menu needs the room here
+    display: none;
   }
+}
+@media (min-width: 1200px) {
+  #navbar > .container {
+    max-width: 1140px;
+  }
+}
+.navbar-nav .nav-link {
+  white-space: nowrap; // never split a menu item (e.g. SIG-SAIA) over two lines
 }
 @media (max-width: 575.98px) {
   .navbar-brand img {
@@ -474,5 +484,275 @@ html[data-theme="dark"] .partner-logos a {
   .vb-ear-poster,
   .vb-ear-hint {
     transition: none;
+  }
+}
+
+// A news item on its own page
+.vb-news-date {
+  color: var(--global-text-color-light);
+  margin-bottom: 0.3rem;
+}
+.vb-news-figure {
+  margin: 0 0 1.5rem;
+  img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+}
+.vb-news-item .post-content {
+  font-size: 1.05rem;
+}
+.vb-news-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--global-divider-color);
+  > div {
+    flex: 1;
+  }
+  a {
+    display: block;
+  }
+  small {
+    display: block;
+    color: var(--global-text-color-light);
+  }
+}
+.vb-news-nav-next {
+  text-align: right;
+}
+// News cards: pictures always fill the top of the card (cropped if needed)
+.news-cards .news-card-img {
+  object-fit: cover !important;
+  padding: 0 !important;
+}
+.news-cards a:hover {
+  text-decoration: none;
+}
+
+// Publications (VIABAL's own look): a soft green filter panel, years as section labels, and papers as
+// picture cards in a grid (two across on wide screens), each with its type on the picture
+.pub-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0.4rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(0, 159, 6, 0.06);
+  select,
+  input,
+  button {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    min-width: 0;
+  }
+  select:focus,
+  input:focus {
+    outline: 2px solid rgba(0, 159, 6, 0.35);
+    border-color: var(--global-theme-color);
+  }
+  input {
+    grid-column: 1 / 4;
+  }
+  button {
+    cursor: pointer;
+    border: 0;
+    background: var(--global-theme-color);
+    color: #fff;
+    font-weight: 500;
+  }
+  button:hover {
+    filter: brightness(1.08);
+  }
+}
+.pub-count {
+  color: var(--global-text-color-light);
+  font-size: 0.88rem;
+  margin: 0.4rem 0 0.5rem 0.2rem;
+}
+.publications .pub-hidden {
+  display: none !important;
+}
+@media (max-width: 767.98px) {
+  .pub-filters {
+    grid-template-columns: 1fr 1fr;
+    input,
+    button {
+      grid-column: 1 / -1;
+    }
+  }
+}
+// years: a green label with a rule, instead of the big grey number on the right
+.publications h2.bibliography {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 2rem 0 1rem;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+  top: auto;
+}
+.publications h2.bibliography::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--global-divider-color);
+}
+// the papers of one year as a grid of cards
+.publications ol.bibliography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.publications ol.bibliography > li {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.publications .pub-tile {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.publications .pub-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 60, 20, 0.1);
+}
+.publications .pub-tile > [class*="col"] {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+// picture across the top of the card, cropped to fill
+.publications .pub-tile .abbr {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f3f5f4;
+  overflow: hidden;
+}
+.publications .pub-tile .abbr .badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: auto !important;
+  z-index: 2;
+}
+.publications .pub-tile picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.publications .pub-tile .preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.publications .pub-type {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  margin: 0;
+  z-index: 2;
+}
+.publications .pub-type-pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--global-theme-color);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+// text of the card
+.publications .pub-tile > [id] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 14px !important;
+}
+.publications .pub-tile .title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+.publications .pub-tile .author {
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.publications .pub-tile .periodical {
+  font-size: 0.86rem;
+  color: var(--global-text-color-light);
+  margin-top: 0.2rem;
+}
+// link buttons: small green pills along the bottom of the card
+.publications .pub-tile .links {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.publications .pub-tile .links .btn {
+  margin: 0 !important;
+  padding: 0.18rem 0.7rem;
+  border: 1px solid rgba(0, 159, 6, 0.45) !important;
+  border-radius: 999px;
+  color: var(--global-theme-color) !important;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: none;
+  background: transparent;
+}
+.publications .pub-tile .links .btn:hover {
+  background: var(--global-theme-color);
+  color: #fff !important;
+}
+// lab members' names stand out in author lists
+.publications .author em {
+  border-bottom: none !important;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+@media (max-width: 767.98px) {
+  .publications ol.bibliography {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

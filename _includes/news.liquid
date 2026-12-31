@@ -64,7 +64,7 @@
                 <img
                   src="{{ item.image | relative_url }}"
                   alt="{{ item.image_alt | default: item.title }}"
-                  class="card-img-top news-card-img{% if item.image_fit == 'contain' %} news-card-img-contain{% endif %}"
+                  class="card-img-top news-card-img"
                   loading="lazy"
                 >
               {% endif %}
@@ -81,7 +81,7 @@
                   <img
                     src="{{ item.image | relative_url }}"
                     alt="{{ item.image_alt | default: item.title }}"
-                    class="card-img-top news-card-img{% if item.image_fit == 'contain' %} news-card-img-contain{% endif %}"
+                    class="card-img-top news-card-img"
                     loading="lazy"
                   >
                 {% endif %}
