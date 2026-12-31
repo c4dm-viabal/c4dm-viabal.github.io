@@ -6,7 +6,10 @@
   var hint = document.getElementById("vb-ear-hint");
   if (stage && mv) {
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var touched = false, visible = false, started = false, t0 = null;
+    var touched = false,
+      visible = false,
+      started = false,
+      t0 = null;
     var start = function () {
       if (started) return;
       started = true;
@@ -18,21 +21,26 @@
     };
     mv.addEventListener("load", function () {
       stage.classList.add("vb-loaded");
-      setTimeout(function () { hint.classList.add("vb-gone"); }, 6000);
+      setTimeout(function () {
+        hint.classList.add("vb-gone");
+      }, 6000);
     });
     var frame = function (t) {
       if (!touched && visible && !still && mv.loaded) {
         if (t0 === null) t0 = t;
-        var a = 22 * Math.sin(((t - t0) / 1000) * 2 * Math.PI / 10);
+        var a = 22 * Math.sin((((t - t0) / 1000) * 2 * Math.PI) / 10);
         mv.cameraOrbit = a.toFixed(2) + "deg 85deg auto";
       }
       requestAnimationFrame(frame);
     };
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (e) {
-        visible = e[0].isIntersecting;
-        if (e[0].isIntersecting || e[0].intersectionRatio > 0) start();
-      }, { rootMargin: "300px 0px" });
+      var io = new IntersectionObserver(
+        function (e) {
+          visible = e[0].isIntersecting;
+          if (e[0].isIntersecting || e[0].intersectionRatio > 0) start();
+        },
+        { rootMargin: "300px 0px" }
+      );
       io.observe(stage);
     } else {
       start();
