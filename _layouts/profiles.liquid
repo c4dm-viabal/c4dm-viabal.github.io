@@ -18,9 +18,13 @@ layout: page
       display: block;
       color: inherit;
     }
+    /* office and school go under the text, not under the photo, so each person takes less height */
     .more-info-below {
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .post .profile .more-info-side {
       display: none;
-      margin-top: 0.75rem;
     }
     .profile-links {
       display: flex;
@@ -47,12 +51,6 @@ layout: page
     @media (max-width: 575.98px) {
       .post .profile img {
         max-width: 240px;
-      }
-      .profile .more-info-side {
-        display: none;
-      }
-      .more-info-below {
-        display: block;
       }
     }
   </style>

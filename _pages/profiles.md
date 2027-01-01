@@ -35,7 +35,7 @@ profiles:
         url: https://www.linkedin.com/in/aothogg
     image_circular: false # crops the image to make it circular
     more_info: >
-      <p>ENG-405, C4DM, EECS</p>
+      <p>Office ENG-405 · C4DM, EECS</p>
   - align: left
     name: Johan Pauwels
     role: Lecturer in Audio Signal Processing and VIABAL co-lead
@@ -62,7 +62,7 @@ profiles:
         url: https://www.linkedin.com/in/johan-pauwels
     image_circular: false # crops the image to make it circular
     more_info: >
-      <p>ENG-E108, C4DM, EECS</p>
+      <p>Office ENG-E108 · C4DM, EECS</p>
   - align: right
     name: Rashad Al-Dahiri
     role: PhD student
