@@ -793,30 +793,32 @@ html[data-theme="dark"] .partner-logos a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  // "Google Scholar | 18 citations" in a footer across the bottom of the card, lined up with the buttons
+  gap: 0.4rem;
+  margin: 12px -16px -14px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--global-divider-color);
   > * {
     margin: 0 !important;
   }
 }
-// Google Scholar link: a small grey pill with the Scholar logo, quieter than the green link buttons
+// Google Scholar link and citation count: one line of small grey text, "Google Scholar | 18 citations"
 .publications .pub-tile .badges .vb-scholar {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0.18rem 0.7rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 999px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--global-text-color-light) !important;
-  font-size: 0.74rem;
-  font-weight: 500;
+  font-size: 0.78rem;
   text-decoration: none;
   .ai {
     font-size: 0.9rem;
   }
   &:hover {
-    border-color: var(--global-text-color-light);
-    color: var(--global-text-color) !important;
+    color: var(--global-theme-color) !important;
+    text-decoration: underline;
   }
 }
 .publications .pub-tile .links .btn:hover {
@@ -942,7 +944,7 @@ li,
   padding-top: 0.5rem;
 }
 .vb-selected + p {
-  margin-top: 1.1rem; // room between the list's last line and "All publications"
+  margin-top: 0.8rem; // room between the list's last line and "All publications"
 }
 @media (max-width: 575.98px) {
   .vb-selected .publications .pub-tile {
@@ -1205,6 +1207,9 @@ body:has(.vb-hero-page) .post-header {
     border-bottom: 1px solid var(--global-divider-color);
   }
 }
+#selected-publications + ul + p {
+  margin-top: 0.8rem; // the same gap before "All VIABAL publications" as on the home page
+}
 
 // the wide overview picture at the top of a project page: no panel or border, just the picture and a credit
 .vb-project-figure.vb-project-figure-wide {
@@ -1221,4 +1226,25 @@ body:has(.vb-hero-page) .post-header {
     color: var(--global-text-color-light);
     font-size: 0.8rem;
   }
+}
+
+// Citation counts (from OpenAlex, added by citations.js): plain grey text after the Scholar link
+.publications .pub-tile .badges .vb-cites {
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+}
+.publications .pub-tile .badges .vb-scholar + .vb-cites::before {
+  content: "|";
+  margin: 0 0.5rem 0 0;
+  color: var(--global-text-color-light);
+  opacity: 0.6;
+}
+.vb-cites-note {
+  margin-top: 1.5rem;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+// the featured project's "Find out more" as a button
+.vb-featured-btn {
+  margin-top: 0.4rem;
 }

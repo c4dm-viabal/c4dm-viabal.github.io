@@ -57,6 +57,9 @@
 {%- capture pub_authors -%}{%- for a in entry.author_array -%}{{ a.first }} {{ a.last }}{% unless forloop.last %}|{% endunless %}{%- endfor -%}{%- endcapture -%}
 <div
   class="row pub-tile"
+  {% if entry.doi %}
+    data-doi="{{ entry.doi }}"
+  {% endif %}
   data-year="{{ entry.year }}"
   data-type="{{ pub_type }}"
   data-authors="{{ pub_authors | strip_html | escape }}"
@@ -278,8 +281,16 @@
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html and entry.html != entry.paper %}
+        {% comment %} name the link by where it goes: the paper itself when there's no Paper link, arXiv for a preprint {% endcomment %}
+        {% if entry.paper == null %}
+          {% assign html_label = 'Paper' %}
+        {% elsif entry.html contains 'arxiv.org' %}
+          {% assign html_label = 'arXiv' %}
+        {% else %}
+          {% assign html_label = 'HTML' %}
+        {% endif %}
         {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
+          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">{{ html_label }}</a>
         {% else %}
           <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
         {% endif %}

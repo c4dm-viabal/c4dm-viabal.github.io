@@ -18,3 +18,7 @@ nav_order: 4
 {% bibliography --group_by none %}
 
 </div>
+
+<p class="vb-cites-note" id="vb-cites-note" hidden>Citation counts from <a href="https://openalex.org/">OpenAlex</a>, an open index of research papers. They are usually lower than Google Scholar's.</p>
+
+<script src="{{ '/assets/js/citations.js' | relative_url | bust_file_cache }}" defer></script>
