@@ -95,8 +95,9 @@ body:has(.vb-hero) {
     height: 100%;
     object-fit: cover;
     // keeps Aidan's and Johan's faces above the heading at any screen width: the picture's top edge moves up
-    // by 21.86% of the screen width (the faces' height in the photo) less 40px, never leaving a gap at the bottom
-    object-position: 50% min(0px, max(40px - 21.86vw, 420px - 54.66vw));
+    // by 21.86% of the screen width (the faces' height in the photo) less 40px, never leaving a gap at the bottom.
+    // (No min(0px, ...) wrapper: the build's minifier turns 0px into a bare 0, which makes the whole rule invalid.)
+    object-position: 50% max(40px - 21.86vw, 419px - 54.66vw);
   }
   &::after {
     content: "";
@@ -173,6 +174,7 @@ body:has(.vb-hero) {
     img {
       position: static;
       height: 220px;
+      object-position: 50% 45%;
     }
     &::after {
       display: none;
