@@ -17,7 +17,7 @@ layout: default
         <p class="vb-eyebrow">Queen Mary University of London</p>
         <h1>{{ page.subtitle }}</h1>
         <div class="vb-btns">
-          <a class="vb-btn vb-btn-main" href="#research">Our research</a>
+          <a class="vb-btn vb-btn-main" href="{{ '/projects/' | relative_url }}">Our projects</a>
           <a class="vb-btn vb-btn-ghost" href="{{ '/publications/' | relative_url }}">Publications</a>
         </div>
       </div>
@@ -35,25 +35,6 @@ layout: default
     {% endif %}
 
     <div class="vb-intro clearfix">{{ content }}</div>
-
-    <!-- Research themes (edit the list in _data/themes.yml) -->
-    {% if site.data.themes %}
-      <h2 id="research">What we work on</h2>
-      <div class="vb-themes">
-        {% for t in site.data.themes %}
-          <a class="vb-theme" href="{{ t.url | relative_url }}">
-            <span class="vb-theme-pic{% if t.contain %} vb-contain{% endif %}"
-              ><img src="{{ t.image | prepend: '/assets/img/' | relative_url }}" alt="" loading="lazy"
-            ></span>
-            <span class="vb-theme-body">
-              <span class="vb-theme-title">{{ t.title }}</span>
-              <span class="vb-theme-text">{{ t.text }}</span>
-              <span class="vb-theme-go">{{ t.go | default: 'Find out more →' }}</span>
-            </span>
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
 
     <!-- Featured project, with the 3D ear and the headphone demo -->
     <h2>Featured project</h2>
