@@ -28,6 +28,8 @@
   {% endif %}
   {% if page.url == '/blog/index.html' %}
     {{ page.title }} | {{ title }}
+  {% elsif page.url == '/' and page.subtitle %}
+    {{ title }} | {{ page.subtitle }}
   {% elsif page.title != 'blank' and page.url != '/' %}
     {% if page.title == null or page.title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
@@ -49,6 +51,26 @@
   {% unless page.url contains '/tag/' or page.url contains '/category/' %}
     {% assign is_blog_post = true %}
   {% endunless %}
+{% endif %}
+
+{% if page.url == '/' %}
+  <!-- tells search engines what VIABAL is (a research lab at Queen Mary), for richer search results -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ResearchOrganization",
+      "name": "VIABAL",
+      "alternateName": "Virtual, Immersive, Augmented & Binaural Audio Lab",
+      "url": "{{ site.url }}/",
+      "logo": "{{ '/assets/img/viabal-social.png' | absolute_url }}",
+      "email": "{{ site.email }}",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Centre for Digital Music, Queen Mary University of London",
+        "url": "https://c4dm.eecs.qmul.ac.uk/"
+      }
+    }
+  </script>
 {% endif %}
 
 {% if site.serve_og_meta %}

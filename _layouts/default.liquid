@@ -10,7 +10,10 @@
       {% else %}
         {% assign redirect = page.redirect | relative_url %}
       {% endif %}
-      <meta http-equiv="refresh" content="3; url={{ redirect }}">
+      {% comment %} the 404 page waits 3 seconds (its text says so); project pages that live elsewhere go straight there {% endcomment %}
+      {% if page.redirect == true %}{% assign redirect_delay = 3 %}{% else %}{% assign redirect_delay = 0 %}{% endif %}
+      <meta http-equiv="refresh" content="{{ redirect_delay }}; url={{ redirect }}">
+      <meta name="robots" content="noindex">
     {% endif %}
     {% include head.liquid %}
   </head>

@@ -10,4 +10,5 @@ img: assets/img/publication_preview/LAP_Challenge.png
 importance: 2
 category: past
 redirect: https://www.imperial.ac.uk/sonicom/lap-challenge/
+sitemap: false # this page only forwards to another site
 ---

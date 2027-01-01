@@ -12,4 +12,5 @@ img_alt: A dark listening room with a row of tall column loudspeakers along one 
 importance: 1
 category: past
 redirect: https://www.l-acoustics.com/
+sitemap: false # this page only forwards to another site
 ---

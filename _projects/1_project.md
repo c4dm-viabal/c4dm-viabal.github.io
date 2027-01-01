@@ -11,4 +11,5 @@ importance: 1
 category: current
 img_fit: contain # show both ears whole on the Projects page
 redirect: https://aidanhogg.uk/spatial-hearing/
+sitemap: false # this page only forwards to another site
 ---
