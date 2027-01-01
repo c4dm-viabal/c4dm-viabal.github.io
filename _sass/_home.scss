@@ -58,22 +58,17 @@ html[data-theme="dark"] {
     border-top: 1px solid var(--global-divider-color);
   }
 }
+// Phones: the name beside the logo would have to be tiny to fit, so only the logo shows, a little larger
+// (the full name is the first thing on the home page)
 @media (max-width: 575.98px) {
   .navbar-brand img {
-    height: 22px;
+    height: 28px;
   }
   .vb-brand-sub {
-    margin-left: 8px;
-    padding-left: 8px;
-    font-size: 9.5px;
+    display: none;
   }
   .navbar-toggler {
     padding: 4px 6px;
-  }
-}
-@media (max-width: 340px) {
-  .vb-brand-sub {
-    display: none;
   }
 }
 
