@@ -8,18 +8,34 @@
         {% else %}
           {% assign project_img_class = 'card-img-top' %}
         {% endif %}
+        {% assign project_img_alt = project.img_alt | default: project.title %}
         {%
           include figure.liquid
           loading="eager"
           path=project.img
-          sizes = "250px"
-          alt=project.title
+          sizes = "(min-width: 768px) 450px, 100vw"
+          alt=project_img_alt
           class=project_img_class
         %}
       {% endif %}
       <div class="card-body">
         <h2 class="card-title">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
+        {% comment %}
+          A short research question leads each card, then one or two quieter lines of facts (funder, years, people,
+          partners). Projects without a question fall back to their description.
+        {% endcomment %}
+        <p class="card-text">{{ project.question | default: project.description }}</p>
+        {% if project.details %}
+          <ul class="vb-project-details">
+            {% for line in project.details %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if project.redirect %}
+          {% assign project_host = project.redirect | split: '/' %}
+          <p class="vb-project-dest">{{ project_host[2] | remove_first: 'www.' }} ↗</p>
+        {% endif %}
         <div class="row ml-1 mr-1 p-0">
           {% if project.github %}
             <div class="github-icon">

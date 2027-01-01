@@ -1078,6 +1078,46 @@ li,
   color: var(--global-text-color-light);
   font-size: 0.9rem;
 }
+// Projects page: two cards across, each led by its research question (in the main text colour), then quieter
+// lines of facts and, for projects hosted elsewhere, where the card goes
+.vb-project-grid {
+  row-gap: 1.5rem;
+  @media (min-width: 768px) {
+    > .col {
+      flex: 0 0 50%; // two across (set here too, in case the build's CSS pruning drops Bootstrap's row-cols-md-2)
+      max-width: 50%;
+    }
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px 18px;
+  }
+  .card-text {
+    color: var(--global-text-color) !important;
+    font-size: 0.98rem !important;
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+  }
+}
+.vb-project-details {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  color: var(--global-text-color-light);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  li + li {
+    margin-top: 0.2rem;
+  }
+}
+.vb-project-dest {
+  margin: auto 0 0;
+  padding-top: 0.4rem;
+  color: var(--global-theme-color);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
 
 // SIG-SAIA page: the same card look as the rest of the site. Meet-up photos all the same shape without the
 // old shadow, rounder job/event/partner boxes, and "What we cover" and "Coordinators" as small cards
@@ -1193,6 +1233,23 @@ body:has(.vb-hero-page) .post-header {
   a:hover .card-title {
     color: var(--global-theme-color);
   }
+  .card:hover .card-title a {
+    color: var(--global-theme-color) !important;
+  }
+  .card {
+    position: relative; // the title's link stretches over the whole card
+  }
+}
+.vb-repo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+}
+.vb-repo-paper {
+  position: relative;
+  z-index: 2; // sits above the card-wide GitHub link, so the paper link can be clicked on its own
+  color: var(--global-theme-color);
 }
 .repositories .repo:first-child .card {
   border-top: 1px solid var(--global-divider-color) !important;
@@ -1278,4 +1335,127 @@ body:has(.vb-hero-page) .post-header {
 // the featured project's "Find out more" as a button
 .vb-featured-btn {
   margin-top: 0.4rem;
+}
+
+// People: a doctoral research feature below the profiles (picture beside the text, stacked on phones)
+.vb-doctoral {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--global-divider-color);
+  img {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: #fff;
+  }
+  h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .vb-doctoral-who {
+    margin-bottom: 0.7rem;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .vb-doctoral {
+    grid-template-columns: 1fr;
+    img {
+      max-width: 240px;
+    }
+  }
+}
+.vb-people-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+}
+
+// Join us: the list of open positions (filled from news items that have an `expires` date)
+.vb-openings {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .vb-openings-date {
+    display: block;
+    color: var(--global-text-color-light);
+    font-size: 0.88rem;
+  }
+}
+
+// "Applications closed" on old job adverts, in the News list and on the article itself
+.vb-closed {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+// "Join us" fits in the menu on wide screens and in the phone menu; between 992 and 1199px the menu would wrap onto
+// two lines, so it is left out there (Join us is also linked from the home page and the People page)
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #navbarNav .nav-item:has(> a[href$="/join/"]) {
+    display: none;
+  }
+}
+
+// People: selected student projects, a compact list per year that opens and closes, kept quieter than the team
+.vb-student-intro {
+  color: var(--global-text-color-light);
+}
+.vb-student-year {
+  border-top: 1px solid var(--global-divider-color);
+  summary {
+    padding: 0.6rem 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  &:last-of-type {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+.vb-student-projects {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.55rem 0;
+  }
+  li + li {
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .vb-student-name {
+    font-weight: 600;
+  }
+  .vb-student-programme {
+    color: var(--global-text-color-light);
+    font-size: 0.88rem;
+  }
+  .vb-student-title {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.95rem;
+  }
+  .vb-student-links {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+  }
 }

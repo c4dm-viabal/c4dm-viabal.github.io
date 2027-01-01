@@ -1,16 +1,22 @@
 {% assign repo = include.repository %}
 
+{% comment %}
+  The whole card links to the repository; a repository with a `paper` in _data/repositories.yml also gets a link
+  to the paper it accompanies (kept above the card-wide link so both can be clicked).
+{% endcomment %}
 <div class="repo p-2 w-100">
-  <a
-    class="card hoverable h-100 text-decoration-none"
-    href="https://github.com/{{ repo.slug }}"
-    target="_blank"
-    rel="external nofollow noopener noreferrer"
-    style="color: var(--global-text-color);"
-  >
+  <div class="card hoverable h-100">
     <div class="card-body text-left">
       <h5 class="card-title font-weight-bold">
-        {{ repo.title }}
+        <a
+          class="stretched-link text-decoration-none"
+          href="https://github.com/{{ repo.slug }}"
+          target="_blank"
+          rel="external nofollow noopener noreferrer"
+          style="color: var(--global-text-color);"
+        >
+          {{- repo.title -}}
+        </a>
       </h5>
 
       <span class="vb-repo-slug"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ repo.slug }}</span>
@@ -18,12 +24,12 @@
         {{ repo.description }}
       </p>
 
-      <span
-        class="small"
-        style="color: var(--global-theme-color);"
-      >
-        View repository on GitHub →
-      </span>
+      <p class="vb-repo-links small">
+        <span style="color: var(--global-theme-color);">View repository on GitHub →</span>
+        {% if repo.paper %}
+          <a class="vb-repo-paper" href="{{ repo.paper }}">Paper →</a>
+        {% endif %}
+      </p>
     </div>
-  </a>
+  </div>
 </div>

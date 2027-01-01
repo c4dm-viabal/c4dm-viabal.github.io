@@ -4,30 +4,37 @@ github_repos:
   - slug: ahogg/HRTF-upsampling-with-a-generative-adversarial-network-using-a-gnomonic-equiangular-projection
     title: GAN-Based HRTF Upsampling
     description: Code for HRTF upsampling using a generative adversarial network and a gnomonic equiangular projection.
+    paper: https://doi.org/10.1109/TASLP.2024.3375635
 
   - slug: GeorgeHux/HRTFformer
     title: HRTFformer
     description: A spatially-aware transformer for individual HRTF upsampling (IEEE Transactions on Multimedia, 2026).
+    paper: https://doi.org/10.1109/TMM.2026.3724332
 
   - slug: GeorgeHux/HRTF-Spatial-Upsampling-using-an-AE-GAN
     title: Autoencoder-Based GAN HRTF Upsampling
     description: HRTF upsampling with an autoencoder-based generative adversarial network and evaluation framework (JAES, 2025).
+    paper: https://doi.org/10.17743/jaes.2022.0218
 
   - slug: iamycy/hrtf-ilp
     title: HRTF Time-of-Arrival and Phase Estimation
     description: Time-of-arrival estimation and phase unwrapping for HRTFs using integer linear programming.
+    paper: https://arxiv.org/abs/2405.06804
 
   - slug: ahogg/Exploring-the-impact-of-transfer-learning-on-GAN-based-HRTF-upsampling
     title: Transfer Learning for HRTF Upsampling
     description: Experiments exploring the effect of transfer learning on GAN-based HRTF upsampling.
+    paper: https://doi.org/10.61782/fa.2023.0266
 
   - slug: Audio-Experience-Design/LAPChallenge
     title: Listener Acoustic Personalisation Challenge
     description: Datasets, evaluation tools and supporting code for the Listener Acoustic Personalisation Challenge.
+    paper: https://doi.org/10.1109/OJSP.2025.3588776
 
   - slug: jpauwels/hartufo
     title: Hartufo
     description: A Python toolkit for accessing and preparing HRTF datasets for data-driven research.
+    paper: https://aes2.org/publications/elibrary-page/?id=22195
 
   - slug: jpauwels/py3dti
     title: py3dti
@@ -36,7 +43,9 @@ github_repos:
   - slug: jpauwels/lap-task1
     title: LAP Task 1
     description: An evaluation tool for HRTF dataset harmonisation.
+    paper: https://doi.org/10.1109/OJSP.2025.3592601
 
   - slug: f-brinkmann/LAP24_task2_perceptual
     title: LAP24 Task 2 Perceptual Evaluation
     description: Perceptual evaluation data from Task 2 of the 2024 IEEE Listener Acoustic Personalisation Challenge.
+    paper: https://dael.euracoustics.org/confs/fa2026/pdf/000493.pdf

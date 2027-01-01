@@ -1,0 +1,54 @@
+# Selected undergraduate and master's projects, shown at the bottom of the People page.
+# Years newest first; within a year, master's students first, then undergraduates.
+# Fields: name, programme, title, supervisor, visible (false keeps a record ready but hidden),
+# title_confirmed (false = working title, to check against the submitted dissertation),
+# and optional links: code, demo, paper.
+
+- year: 2026
+  projects:
+    - name: Ryo Sugoh
+      programme: MSc Advanced Computer Science
+      title: Blind Room-Acoustic Parameter Estimation from Music Signals
+      supervisor: Aidan Hogg
+      visible: true
+    - name: Qiyuan Wei
+      programme: MSc Advanced Electrical and Electronic Engineering
+      title: A Controlled Evaluation of Spectral-Decay Statistics for Room-Change Detection in Single-Channel Speech
+      supervisor: Aidan Hogg
+      visible: true
+    - name: Sanjay Yamasandhi Sundresh
+      programme: MSc Advanced Electrical and Electronic Engineering
+      title: Lead Vocal Extraction from Live Concert Audio Using Compact Microphone Arrays and Deep Learning
+      supervisor: Aidan Hogg
+      visible: true
+    - name: Dylan Kane
+      programme: BSc Computer Science
+      title: "Virtual Venue: A Web-Based Binaural “Live-Venue” Renderer for Headphones"
+      supervisor: Aidan Hogg
+      visible: true
+    - name: Lim Jie Ying
+      programme: BSc Computer Science
+      title: Blind Room Parameter Estimation from Reverberant Speech Using Machine Learning
+      supervisor: Aidan Hogg
+      visible: true
+
+- year: 2025
+  projects:
+    - name: Mohamed Ayaan Sheikh
+      programme: MSc Computer Science
+      title: Head-Related Transfer Function Super-Resolution Using Enhanced Super-Resolution Generative Adversarial Networks
+      supervisor: Aidan Hogg
+      visible: true
+      title_confirmed: false
+    - name: Petros Petrou
+      programme: MSc Computer Science
+      title: Acoustic Environment Characterisation for Augmented Reality Using Machine Learning
+      supervisor: Aidan Hogg
+      visible: true
+      title_confirmed: false
+    - name: Liam Bangar
+      programme: BSc Computer Science
+      title: "Sonic Maze: Gamification of Sound Localisation Training for Bilateral Cochlear Implant Users"
+      supervisor: Aidan Hogg
+      visible: true
+      title_confirmed: false

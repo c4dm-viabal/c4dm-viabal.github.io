@@ -1,1 +1,1 @@
-Rashad Al-Dahiri is a PhD Student in the Centre for Digital Music (C4DM) at Queen Mary University of London. His research focuses on spatial hearing support for people with hearing impairments.
+Rashad is a PhD student supervised by Aidan Hogg. He is investigating how the shape of the outer ear affects spatial hearing, and whether that knowledge can help people with hearing loss tell where sounds are coming from. See [Doctoral research](#doctoral-research) below.

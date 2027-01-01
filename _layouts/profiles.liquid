@@ -105,6 +105,8 @@ layout: page
           </div>
         </section>
       {% endfor %}
+      {% comment %} anything written below the profiles' front matter (e.g. Doctoral research) comes after the people {% endcomment %}
+      {{ content }}
     {% endif %}
   </article>
 </div>

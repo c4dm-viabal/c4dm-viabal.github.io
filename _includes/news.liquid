@@ -119,6 +119,17 @@
                   >
                 {% endif %}
                 <div class="card-body">
+                  {% if item.expires %}
+                    <span
+                      class="vb-closed"
+                      data-expires="{{ item.expires | date: '%Y-%m-%d' }}"
+                      {% if expires == 0 or expires >= today %}
+                        hidden
+                      {% endif %}
+                    >
+                      Applications closed
+                    </span>
+                  {% endif %}
                   <p class="news-card-date">{{ item.date | date: '%-d %B %Y' }}</p>
                   <h2 class="card-title">{{ item.title }}</h2>
                   <p class="card-text">{{ item.excerpt | strip_html | truncatewords: 30 }}</p>
@@ -129,6 +140,15 @@
         </div>
       {% endfor %}
     </div>
+    <script>
+      // show "Applications closed" on adverts whose closing date has passed since the site was last built
+      (function () {
+        var today = new Date().toISOString().slice(0, 10);
+        document.querySelectorAll('.vb-closed[data-expires]').forEach(function (el) {
+          if (el.getAttribute('data-expires') < today) el.hidden = false;
+        });
+      })();
+    </script>
     {% if include.limit %}
       <script>
         // hide news that has expired since the site was last built, then fill the row back up from the spare

@@ -2,8 +2,12 @@
 layout: page
 title: HRTF Upsampling
 description: Machine-learning methods and international benchmarking for efficient personalised HRTF measurement
+question: Can we personalise spatial audio for headphones by measuring how sound reaches a listener's ears from just a few directions and predicting the rest?
+details:
+  - Ongoing research · Aidan Hogg and Johan Pauwels
+  - Papers, code and the LAP24 challenge on the project page
 img: assets/img/viabal_acquisition.png
-importance: 1
+importance: 2
 category: current
 ---
 
@@ -15,7 +19,7 @@ category: current
   <figcaption>From 20 measured positions back to 1,280 with a GAN. Images adapted from Hogg et al., <a href="https://doi.org/10.1109/TASLP.2024.3375635">IEEE/ACM TASLP 2024</a>.</figcaption>
 </figure>
 
-Personalised head-related transfer functions (HRTFs) can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. Aidan Hogg's research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
+Head-related transfer functions (HRTFs) describe how the head and ears filter sound arriving from each direction. Personalised HRTFs can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. Aidan Hogg's research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
 
 This research has progressed from generative adversarial networks operating on spatial and spherical-harmonic representations, through denoising and autoencoder-based approaches, to spatially aware transformer architectures. The work considers not only spectral reconstruction accuracy, but also spatial consistency and perceptually relevant evaluation.
 
@@ -30,7 +34,9 @@ Johan Pauwels' work addresses the data behind these methods. He developed the [H
   [Paper](https://ieeexplore.ieee.org/document/11656825)
 
 - **Listener Acoustic Personalisation Challenge LAP24: Perceptual Evaluation of HRTF Upsampling**  
-  _EAA Forum Acusticum, European Congress on Acoustics_, 2026.
+  _EAA Forum Acusticum, European Congress on Acoustics_, 2026.  
+  [Paper](https://dael.euracoustics.org/confs/fa2026/pdf/000493.pdf) |
+  [Code](https://github.com/f-brinkmann/LAP24_task2_perceptual)
 
 - **A Machine Learning Approach for Denoising and Upsampling HRTFs**  
   _European Signal Processing Conference (EUSIPCO)_, 2025.  
