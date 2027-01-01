@@ -7,11 +7,11 @@ nav: true
 nav_order: 6
 ---
 
+<img class="vb-page-banner" src="/assets/img/SIG-SAIA.jpg" alt="Dome of loudspeakers">
+
 The Special Interest Group in Spatial Acoustics and Immersive Audio (SIG-SAIA) brings together researchers, practitioners and end-users from academia and industry who work on the spatial side of audio and acoustics.
 
 SIG-SAIA started as a special interest group within the [UK Acoustics Network (UKAN)](https://acoustics.ac.uk/) and now runs as an independent group.
-
-<img src="/assets/img/SIG-SAIA.jpg" alt="Dome of loudspeakers" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; object-position: center 25%; border-radius: 0.25rem; margin-bottom: 1.5rem;">
 
 ## Join the mailing list
 
@@ -37,8 +37,8 @@ We run topic-focused meet-ups for members, a yearly workshop or showcase, and a 
 
 ## Coordinators
 
-- [Prof Lorenzo Picinali](https://profiles.imperial.ac.uk/l.picinali), Imperial College London
 - [Dr Aidan Hogg](https://aidanhogg.uk/), Queen Mary University of London
+- [Prof Lorenzo Picinali](https://profiles.imperial.ac.uk/l.picinali), Imperial College London
 - [Prof Filippo Fazi](https://www.southampton.ac.uk/vaae/about/staff/fmf205_ffazi.page), University of Southampton (ISVR)
 - [Dr Jacob Hollebon](https://www.linkedin.com/in/jakehollebon/), Audioscenic
 

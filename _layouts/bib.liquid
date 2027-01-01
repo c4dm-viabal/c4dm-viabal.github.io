@@ -111,14 +111,13 @@
           <span>{{ pub_venue | strip_html | strip | truncate: 70 }} · {{ entry.year }}</span>
         </div>
       {% endif %}
-      <div class="pub-type">
-        <span class="pub-type-pill">{{ pub_label }}</span>
-      </div>
     </div>
   {% endif %}
 
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+    <!-- Type (journal article, conference...) as a small label above the title, not over the picture -->
+    <div class="pub-type">{{ pub_label }}</div>
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->

@@ -707,7 +707,8 @@ html[data-theme="dark"] .partner-logos a {
 .publications .pub-tile .abbr {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #f3f5f4;
+  background: #fff;
+  border-bottom: 1px solid var(--global-divider-color);
   overflow: hidden;
 }
 .publications .pub-tile .abbr .badge {
@@ -732,29 +733,20 @@ html[data-theme="dark"] .partner-logos a {
   max-width: 100%;
   height: 100%;
   margin: 0;
-  object-fit: cover;
+  padding: 14px;
+  object-fit: contain; // most are diagrams and plots of different shapes: show them whole, not cropped
+  background: #fff;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+// type of paper: a small green label above the title
 .publications .pub-type {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  margin: 0;
-  z-index: 2;
-}
-.publications .pub-type-pill {
-  display: inline-block;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  background: unquote("rgba(255, 255, 255, 0.92)"); // unquoted: the build turned it into an invalid hsla() colour
+  margin: 0 0 0.25rem;
   color: var(--global-theme-color);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 // text of the card
 .publications .pub-tile > [id] {
@@ -906,8 +898,12 @@ li,
   flex: 0 0 168px;
   width: 168px;
   max-width: 168px;
+  border: 1px solid var(--global-divider-color);
   border-radius: 8px;
   overflow: hidden;
+  .preview {
+    padding: 6px;
+  }
 }
 .vb-selected .publications .pub-tile > [id] {
   flex: 1;
@@ -936,16 +932,14 @@ li,
   }
 }
 
-// People page: one card per person, the photo on the left at the same size for everyone
+// People page: one row per person with a line between, the photo on the left at the same size for everyone
 .vb-person {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 28px;
-  margin: 0 0 18px;
-  padding: 22px;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 14px;
-  background: var(--global-card-bg-color);
+  margin: 0;
+  padding: 26px 0;
+  border-top: 1px solid var(--global-divider-color);
   .vb-person-photo {
     width: auto !important;
     margin: 0;
@@ -975,7 +969,7 @@ li,
   .vb-person {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    padding: 18px;
+    padding: 22px 0;
     .vb-person-photo img {
       max-width: 170px;
     }
@@ -1060,8 +1054,7 @@ li,
   border-radius: 10px !important;
   box-shadow: none !important;
 }
-#what-we-cover + ul,
-#coordinators + ul {
+#what-we-cover + ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -1076,9 +1069,85 @@ li,
     background: var(--global-card-bg-color);
   }
 }
+#coordinators + ul {
+  margin: 0;
+  padding: 0;
+  list-style: none; // one coordinator per line
+  li {
+    margin: 0 0 0.35rem;
+  }
+}
 @media (max-width: 575.98px) {
-  #what-we-cover + ul,
-  #coordinators + ul {
+  #what-we-cover + ul {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+// A page banner (SIG-SAIA): full width under the page title, like the home page photo
+body:has(.vb-page-banner) {
+  overflow-x: clip;
+}
+.vb-page-banner {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: min(40vh, 340px);
+  margin: 0.5rem calc(50% - 50vw) 2rem;
+  object-fit: cover;
+  object-position: center 25%;
+}
+@media (max-width: 575.98px) {
+  .vb-page-banner {
+    height: 200px;
+  }
+}
+
+// Projects: a picture shown whole (img_fit: contain) rather than cropped
+.projects .card .card-img-top.vb-contain {
+  object-fit: contain;
+  padding: 10px;
+  background: #fff;
+}
+
+// Code page: the repositories as a tidy list (like the home page's papers) rather than big shadowed boxes
+.repositories {
+  display: block !important;
+}
+.repositories .repo {
+  width: 100%;
+  max-width: 100% !important; // the template caps each repository at half the width on wide screens
+  padding: 0 !important;
+  .card {
+    border: 0 !important;
+    border-bottom: 1px solid var(--global-divider-color) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent;
+  }
+  .card-body {
+    padding: 16px 0;
+  }
+  .card-title {
+    margin: 0 0 0.15rem;
+    font-size: 1.1rem;
+  }
+  .card-text {
+    margin: 0.4rem 0 0.35rem;
+    color: var(--global-text-color-light);
+  }
+  a:hover .card-title {
+    color: var(--global-theme-color);
+  }
+}
+.repositories .repo:first-child .card {
+  border-top: 1px solid var(--global-divider-color) !important;
+}
+.vb-repo-slug {
+  font-family: var(--bs-font-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; // long repository names end in "…" rather than wrapping mid-word
 }
