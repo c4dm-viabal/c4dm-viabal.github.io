@@ -48,7 +48,7 @@ layout: default
             <span class="vb-theme-body">
               <span class="vb-theme-title">{{ t.title }}</span>
               <span class="vb-theme-text">{{ t.text }}</span>
-              <span class="vb-theme-go">Find out more →</span>
+              <span class="vb-theme-go">{{ t.go | default: 'Find out more →' }}</span>
             </span>
           </a>
         {% endfor %}

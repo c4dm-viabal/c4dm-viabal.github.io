@@ -1,22 +1,27 @@
 # Research theme cards on the home page ("What we work on").
-# image: a file in assets/img/   contain: false for diagrams/figures (shown whole), false for photos (fill the card)
+# image: a file in assets/img/   contain: true shows the whole picture, false fills the card (cropped)
+# url: where the card goes (a page of this site or a full web address)   go: the link text (default "Find out more →")
 - title: HRTF personalisation
   text: Making binaural audio fit each listener, from sparse measurements to ear shape.
   image: HRTF_personalization.png
   contain: false
-  url: /publications/
+  url: /projects/2_project/
+  go: HRTF upsampling project →
 - title: Machine learning for spatial audio
   text: Transformers, GANs and autoencoders for upsampling and denoising HRTFs.
   image: publication_preview/hrtfformer_tmm_2026.png
   contain: false
-  url: /publications/
+  url: /code/
+  go: Our code and models →
 - title: Perception & evaluation
   text: "Listening tests and challenges such as LAP24: do better numbers really sound better?"
   image: publication_preview/lap24_perceptual_fa2026.jpg
   contain: false
-  url: /publications/
+  url: https://www.imperial.ac.uk/sonicom/lap-challenge/
+  go: The LAP Challenge →
 - title: Spatial audio in the real world
   text: Work and visits with partners such as the Royal Opera House and Yamaha.
   image: ROH_2024_control_room.jpg
   contain: false
-  url: /news/
+  url: /sig-saia/
+  go: SIG-SAIA meet-ups →
