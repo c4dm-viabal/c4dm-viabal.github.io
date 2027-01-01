@@ -6,6 +6,18 @@
   display: inline-flex;
   align-items: center;
 }
+// the logo's dark letters turn light at night
+.vb-logo-dark {
+  display: none;
+}
+html[data-theme="dark"] {
+  .vb-logo-light {
+    display: none;
+  }
+  .vb-logo-dark {
+    display: inline;
+  }
+}
 .vb-brand-sub {
   margin-left: 12px;
   padding-left: 12px;
@@ -38,6 +50,12 @@
   }
   .navbar-brand {
     margin-right: 0;
+  }
+  // folded-out menu: a gap and a line under the logo, so "About" doesn't sit against the header
+  #navbarNav .navbar-nav {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0 0.4rem;
+    border-top: 1px solid var(--global-divider-color);
   }
 }
 @media (max-width: 575.98px) {
@@ -135,11 +153,11 @@ body:has(.vb-hero) {
   filter: brightness(1.08);
 }
 .vb-btn-ghost {
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border: 1.5px solid unquote("rgba(255, 255, 255, 0.85)"); // unquoted: the build turned it into an invalid hsla() colour
   color: #fff !important;
 }
 .vb-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: unquote("rgba(255, 255, 255, 0.12)"); // unquoted: the build turned it into an invalid hsla() colour
 }
 @media (max-width: 767.98px) {
   .vb-hero {
@@ -307,7 +325,7 @@ body:has(.vb-hero) {
   transform: translateX(-50%);
   font-size: 12px;
   color: #4f6b58;
-  background: rgba(255, 255, 255, 0.85);
+  background: unquote("rgba(255, 255, 255, 0.85)"); // unquoted: the build turned it into an invalid hsla() colour
   padding: 3px 10px;
   border-radius: 999px;
   transition: opacity 0.6s;
@@ -699,7 +717,7 @@ html[data-theme="dark"] .partner-logos a {
   display: inline-block;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: unquote("rgba(255, 255, 255, 0.92)"); // unquoted: the build turned it into an invalid hsla() colour
   color: var(--global-theme-color);
   font-size: 0.66rem;
   font-weight: 600;
