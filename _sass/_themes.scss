@@ -8,9 +8,10 @@
   --global-bg-color: #{$white-color};
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$green-color-dark};
-  --global-hover-color: #{$green-color-dark};
+  // text colours dark enough to read easily (WCAG AA, 4.5:1 on white): the logo and the ear keep the brighter green
+  --global-text-color-light: #666666; // was #828282 (3.8:1); now 5.7:1
+  --global-theme-color: #007d05; // was #009f06 (3.5:1); now 5.3:1, also for white text on green buttons
+  --global-hover-color: #007d05;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
@@ -78,7 +79,7 @@ html[data-theme="dark"] {
   --global-bg-color: #{$grey-color-dark};
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #8c8c8c; // a touch lighter than #828282 so small grey text passes 4.5:1 on the dark background
   --global-theme-color: #{$green-color}; // VIABAL keeps its green at night (was cyan)
   --global-hover-color: #{$green-color};
   --global-hover-text-color: #{$white-color};

@@ -5,6 +5,18 @@ github_repos:
     title: GAN-Based HRTF Upsampling
     description: Code for HRTF upsampling using a generative adversarial network and a gnomonic equiangular projection.
 
+  - slug: GeorgeHux/HRTFformer
+    title: HRTFformer
+    description: A spatially-aware transformer for individual HRTF upsampling (IEEE Transactions on Multimedia, 2026).
+
+  - slug: GeorgeHux/HRTF-Spatial-Upsampling-using-an-AE-GAN
+    title: Autoencoder-Based GAN HRTF Upsampling
+    description: HRTF upsampling with an autoencoder-based generative adversarial network and evaluation framework (JAES, 2025).
+
+  - slug: iamycy/hrtf-ilp
+    title: HRTF Time-of-Arrival and Phase Estimation
+    description: Time-of-arrival estimation and phase unwrapping for HRTFs using integer linear programming.
+
   - slug: ahogg/Exploring-the-impact-of-transfer-learning-on-GAN-based-HRTF-upsampling
     title: Transfer Learning for HRTF Upsampling
     description: Experiments exploring the effect of transfer learning on GAN-based HRTF upsampling.

@@ -55,9 +55,36 @@
     {% else %}
       {% assign news_limit = news_size %}
     {% endif %}
-    <div class="row row-cols-1 row-cols-md-3 news-cols-3">
-      {% for item in news limit: news_limit %}
-        <div class="col">
+    {% comment %}
+      Home page: news with an `expires` date (e.g. a job advert) is left out once that date has passed. The site is
+      only rebuilt when it changes, so one spare card is added (hidden) and the script below swaps it in if an
+      item expires between rebuilds. The News page shows everything.
+    {% endcomment %}
+    {% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
+    {% assign news_max = news_limit %}
+    {% if include.limit %}{% assign news_max = news_limit | plus: 1 %}{% endif %}
+    {% assign news_shown = 0 %}
+    <div
+      class="row row-cols-1 row-cols-md-3 news-cols-3"
+      {% if include.limit %}
+        data-news-limit="{{ news_limit }}"
+      {% endif %}
+    >
+      {% for item in news %}
+        {% if news_shown >= news_max %}{% break %}{% endif %}
+        {% assign expires = 0 %}
+        {% if item.expires %}{% assign expires = item.expires | date: '%Y%m%d' | plus: 0 %}{% endif %}
+        {% if include.limit and expires > 0 and expires < today %}{% continue %}{% endif %}
+        {% assign news_shown = news_shown | plus: 1 %}
+        <div
+          class="col"
+          {% if include.limit and expires > 0 %}
+            data-expires="{{ item.expires | date: '%Y-%m-%d' }}"
+          {% endif %}
+          {% if news_shown > news_limit %}
+            hidden
+          {% endif %}
+        >
           {% if item.inline %}
             <div class="card h-100">
               {% if item.image %}
@@ -102,6 +129,25 @@
         </div>
       {% endfor %}
     </div>
+    {% if include.limit %}
+      <script>
+        // hide news that has expired since the site was last built, then fill the row back up from the spare
+        (function () {
+          var row = document.querySelector('[data-news-limit]');
+          if (!row) return;
+          var limit = parseInt(row.getAttribute('data-news-limit'), 10);
+          var today = new Date().toISOString().slice(0, 10);
+          var cols = Array.prototype.slice.call(row.children);
+          cols.forEach(function (col) {
+            var expires = col.getAttribute('data-expires');
+            if (expires && expires < today) col.remove();
+          });
+          Array.prototype.slice.call(row.children).forEach(function (col, i) {
+            col.hidden = i >= limit;
+          });
+        })();
+      </script>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}
