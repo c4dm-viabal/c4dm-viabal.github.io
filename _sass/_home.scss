@@ -550,10 +550,17 @@ html[data-theme="dark"] .partner-logos a {
 .vb-news-nav-next {
   text-align: right;
 }
-// News cards: pictures always fill the top of the card (cropped if needed)
+// News cards: photos fill the top of the card (cropped if needed); figures, screenshots and logos
+// (image_fit: contain) are shown whole on white
 .news-cards .news-card-img {
   object-fit: cover !important;
   padding: 0 !important;
+}
+.news-cards .news-card-img.vb-fit-contain {
+  object-fit: contain !important;
+  padding: 10px 12px !important;
+  background: #fff;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .news-cards a:hover {
   text-decoration: none;
@@ -738,6 +745,11 @@ html[data-theme="dark"] .partner-logos a {
   background: #fff;
   border-radius: 0 !important;
   box-shadow: none !important;
+}
+// photos (preview_fit = {cover} in the bib file) fill the picture area instead
+.publications .pub-tile .preview.vb-cover {
+  padding: 0;
+  object-fit: cover;
 }
 // type of paper: a small green label above the title
 .publications .pub-type {
@@ -1232,6 +1244,10 @@ body:has(.vb-hero-page) .post-header {
 .publications .pub-tile .badges .vb-cites {
   color: var(--global-text-color-light);
   font-size: 0.78rem;
+}
+// the count is plain text: no underline on hover (the template underlines every span in .badges)
+.publications ol.bibliography li .badges .vb-cites:hover {
+  text-decoration: none;
 }
 .publications .pub-tile .badges .vb-scholar + .vb-cites::before {
   content: "|";

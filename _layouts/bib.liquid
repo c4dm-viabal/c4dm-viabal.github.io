@@ -90,8 +90,14 @@
         {% endif %}
       {% endif %}
       {% if entry.preview %}
+        {% comment %} photos fill the picture area (preview_fit = {cover}); figures are shown whole {% endcomment %}
+        {% if entry.preview_fit == 'cover' %}
+          {% assign preview_class = 'preview z-depth-1 rounded vb-cover' %}
+        {% else %}
+          {% assign preview_class = 'preview z-depth-1 rounded' %}
+        {% endif %}
         {% if entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
+          <img class="{{ preview_class }}" src="{{ entry.preview }}">
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
           {%
@@ -99,7 +105,7 @@
             loading="eager"
             path=entry_path
             sizes = "200px"
-            class="preview z-depth-1 rounded"
+            class=preview_class
             alt=entry.preview
           %}
         {% endif %}

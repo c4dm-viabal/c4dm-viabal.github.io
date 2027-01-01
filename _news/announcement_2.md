@@ -2,6 +2,7 @@
 title: "Fully funded PhD studentship in spatial hearing"
 image: /assets/img/ear_mesh_featured.jpg
 image_alt: "A measured ear shape next to a fitted ear mesh, coloured by fitting error"
+image_fit: contain
 layout: news_item
 date: 2025-08-19 15:59:00-0400
 inline: false
