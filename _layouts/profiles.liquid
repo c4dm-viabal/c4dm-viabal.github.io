@@ -44,11 +44,6 @@ layout: page
     .more-info-below p {
       margin: 0;
     }
-    @media (min-width: 576px) {
-      .post .profile {
-        width: 25%;
-      }
-    }
     @media (max-width: 575.98px) {
       .post .profile img {
         max-width: 240px;
@@ -64,49 +59,51 @@ layout: page
   <article>
     {% if page.profiles %}
       {% for profile in page.profiles %}
-        <hr>
-        <div class="profile float-{% if profile.align == 'left' %}left{% else %}right{% endif %}">
-          {% if profile.image %}
-            {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
-            {% if profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+        <!-- VIABAL: each person is a card, photo always on the left (the template alternated sides) -->
+        <section class="vb-person">
+          <div class="profile vb-person-photo">
+            {% if profile.image %}
+              {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
+              {% if profile.image_circular %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+              {% else %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+              {% endif %}
+              {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
+              {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile.image %}
             {% endif %}
-            {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
-            {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile.image %}
-          {% endif %}
-          {% if profile.more_info %}
-            <div class="more-info more-info-side">{{ profile.more_info }}</div>
-          {% endif %}
-        </div>
+            {% if profile.more_info %}
+              <div class="more-info more-info-side">{{ profile.more_info }}</div>
+            {% endif %}
+          </div>
 
-        <div class="clearfix">
-          {% if profile.name %}
-            <h3 style="font-weight: bold; margin-bottom: 0.25rem;">{{ profile.name }}</h3>
-          {% endif %}
-          {% if profile.role %}
-            <p style="color: var(--global-text-color-light); margin-bottom: 0.75rem;">{{ profile.role }}</p>
-          {% endif %}
-          {% if profile.links %}
-            <div class="profile-links">
-              {% for link in profile.links %}
-                <a href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}">
-                  {%- include profile_icon.liquid name=link.icon -%}
-                </a>
-              {% endfor %}
-            </div>
-          {% endif %}
-          {% if profile.content %}
-            {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}
-            {{ profile_content | markdownify }}
-          {% else %}
-            {{ content }}
-          {% endif %}
-          {% if profile.more_info %}
-            <div class="more-info-below">{{ profile.more_info }}</div>
-          {% endif %}
-        </div>
+          <div class="vb-person-body">
+            {% if profile.name %}
+              <h3 style="font-weight: bold; margin-bottom: 0.25rem;">{{ profile.name }}</h3>
+            {% endif %}
+            {% if profile.role %}
+              <p style="color: var(--global-text-color-light); margin-bottom: 0.75rem;">{{ profile.role }}</p>
+            {% endif %}
+            {% if profile.links %}
+              <div class="profile-links">
+                {% for link in profile.links %}
+                  <a href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}">
+                    {%- include profile_icon.liquid name=link.icon -%}
+                  </a>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if profile.content %}
+              {% capture profile_content %}{% include_relative {{ profile.content }} %}{% endcapture %}
+              {{ profile_content | markdownify }}
+            {% else %}
+              {{ content }}
+            {% endif %}
+            {% if profile.more_info %}
+              <div class="more-info-below">{{ profile.more_info }}</div>
+            {% endif %}
+          </div>
+        </section>
       {% endfor %}
     {% endif %}
   </article>

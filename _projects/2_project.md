@@ -7,11 +7,13 @@ importance: 1
 category: current
 ---
 
-Personalised head-related transfer functions (HRTFs) can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. My research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
+Personalised head-related transfer functions (HRTFs) can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. Aidan Hogg's research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
 
 This research has progressed from generative adversarial networks operating on spatial and spherical-harmonic representations, through denoising and autoencoder-based approaches, to spatially aware transformer architectures. The work considers not only spectral reconstruction accuracy, but also spatial consistency and perceptually relevant evaluation.
 
-I was also chair of dissemination and Task 2 lead for the [Listener Acoustic Personalisation Challenge 2024 (LAP24)](https://www.imperial.ac.uk/sonicom/lap-challenge/): I led the implementation of its HRTF-upsampling task and evaluation framework, led the evaluation of the submissions, and co-chaired the challenge session at EUSIPCO 2024 with Michele Geronazzo, presenting the Task 2 results. LAP24 established an international benchmark through which algorithmic and machine-learning approaches could be compared using common datasets, metrics and perceptual evaluation.
+Aidan Hogg was also chair of dissemination and Task 2 lead for the [Listener Acoustic Personalisation Challenge 2024 (LAP24)](https://www.imperial.ac.uk/sonicom/lap-challenge/): he led the implementation of its HRTF-upsampling task and evaluation framework, led the evaluation of the submissions, and co-chaired the challenge session at EUSIPCO 2024 with Michele Geronazzo, presenting the Task 2 results. LAP24 established an international benchmark through which algorithmic and machine-learning approaches could be compared using common datasets, metrics and perceptual evaluation.
+
+Johan Pauwels' work addresses the data behind these methods. He developed the [Hartufo toolkit](https://github.com/jpauwels/hartufo) for machine learning with HRTF data, studied how differences between HRTF measurement setups affect machine learning, and has worked on time-of-arrival estimation and phase unwrapping of HRTFs. He also contributed to LAP24's Task 1 on HRTF dataset harmonisation and to the SONICOM HRTF dataset.
 
 ## Selected publications
 
@@ -32,6 +34,11 @@ I was also chair of dissemination and Task 2 lead for the [Listener Acoustic Per
   [Challenge](https://www.imperial.ac.uk/sonicom/lap-challenge/) |
   [Code](https://github.com/Audio-Experience-Design/LAPChallenge)
 
+- **Listener Acoustic Personalization Challenge – LAP24: Head-Related Transfer Function Dataset Harmonization**  
+  _IEEE Open Journal of Signal Processing_, 2025.  
+  [Paper](https://ieeexplore.ieee.org/document/11097362) |
+  [Code](https://github.com/jpauwels/lap-task1)
+
 - **Head-Related Transfer Function Upsampling Using an Autoencoder-Based Generative Adversarial Network with Evaluation Framework**  
   _Journal of the Audio Engineering Society_, 2025.  
   [Paper](https://aes2.org/publications/elibrary-page/?id=22954)
@@ -44,4 +51,18 @@ I was also chair of dissemination and Task 2 lead for the [Listener Acoustic Per
   _International Conference on Digital Audio Effects (DAFx)_, 2024.  
   [Paper](https://dafx.de/paper-archive/2024/papers/DAFx24_paper_10.pdf)
 
-[View related publications on the VIABAL website](https://viabal.eecs.qmul.ac.uk/publications/)
+- **Time-of-arrival Estimation and Phase Unwrapping of Head-related Transfer Functions With Integer Linear Programming**  
+  _156th Convention of the Audio Engineering Society_, 2024.  
+  [Paper](https://arxiv.org/abs/2405.06804) |
+  [Code](https://github.com/iamycy/hrtf-ilp)
+
+- **The Hartufo toolkit for machine learning with HRTF data**  
+  _AES International Conference on Spatial and Immersive Audio_, 2023.  
+  [Paper](https://aes2.org/publications/elibrary-page/?id=22195) |
+  [Code](https://github.com/jpauwels/hartufo)
+
+- **On The Relevance Of The Differences Between HRTF Measurement Setups For Machine Learning**  
+  _IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)_, 2023.  
+  [Paper](https://doi.org/10.1109/icassp49357.2023.10096689)
+
+[All VIABAL publications →](/publications/)

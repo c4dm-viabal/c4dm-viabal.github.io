@@ -922,6 +922,9 @@ li,
 .vb-selected .publications .pub-tile .links {
   padding-top: 0.5rem;
 }
+.vb-selected + p {
+  margin-top: 1.1rem; // room between the list's last line and "All publications"
+}
 @media (max-width: 575.98px) {
   .vb-selected .publications .pub-tile {
     gap: 12px;
@@ -930,5 +933,152 @@ li,
     flex-basis: 92px;
     width: 92px;
     max-width: 92px;
+  }
+}
+
+// People page: one card per person, the photo on the left at the same size for everyone
+.vb-person {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 28px;
+  margin: 0 0 18px;
+  padding: 22px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  background: var(--global-card-bg-color);
+  .vb-person-photo {
+    width: auto !important;
+    margin: 0;
+    float: none;
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 25%;
+      border-radius: 10px;
+      box-shadow: none !important;
+    }
+  }
+  .vb-person-body {
+    h3 {
+      font-size: 1.35rem;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+@media (max-width: 575.98px) {
+  .vb-person {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+    .vb-person-photo img {
+      max-width: 170px;
+    }
+  }
+}
+
+// Projects page: flat cards like the news and paper cards, and "current"/"past" as green section labels
+// (the template showed them as big faint grey words on the right)
+.projects h2.category {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 2rem 0 1rem;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--global-theme-color);
+}
+.projects h2.category::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--global-divider-color);
+}
+.projects .card {
+  border: 1px solid var(--global-divider-color) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  figure {
+    margin: 0;
+  }
+  .card-img-top {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0 !important;
+  }
+  .card-body {
+    padding: 14px 16px 16px;
+  }
+}
+.projects a:hover .card {
+  transform: translateY(-2px);
+  border-color: var(--global-text-color-light) !important;
+}
+.projects:not(.news-cards) .card-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.projects:not(.news-cards) .card-text {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+}
+
+// SIG-SAIA page: the same card look as the rest of the site. Meet-up photos all the same shape without the
+// old shadow, rounder job/event/partner boxes, and "What we cover" and "Coordinators" as small cards
+.post article .job,
+.post article .event,
+.post article .partner {
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--global-card-bg-color);
+}
+.post article .meetup-image img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.post article .event-image img,
+.post article .job-image img,
+.post article .partner-image img,
+.post article .meetup-photos img {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+#what-we-cover + ul,
+#coordinators + ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    background: var(--global-card-bg-color);
+  }
+}
+@media (max-width: 575.98px) {
+  #what-we-cover + ul,
+  #coordinators + ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
