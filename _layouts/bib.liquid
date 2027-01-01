@@ -117,7 +117,7 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Type (journal article, conference...) as a small label above the title, not over the picture -->
-    <div class="pub-type">{{ pub_label }}</div>
+    <div class="pub-type">{{ pub_label }} · {{ entry.year }}</div>
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->

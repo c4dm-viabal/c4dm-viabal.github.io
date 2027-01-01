@@ -668,7 +668,7 @@ html[data-theme="dark"] .partner-logos a {
 // the papers of one year as a grid of cards
 .publications ol.bibliography {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); // three across on laptops, two on tablets, one on phones
   gap: 18px;
   padding: 0;
   margin: 0;
@@ -757,7 +757,7 @@ html[data-theme="dark"] .partner-logos a {
 }
 .publications .pub-tile .title {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.35;
   margin-bottom: 0.35rem;
 }
@@ -812,7 +812,12 @@ html[data-theme="dark"] .partner-logos a {
   font-weight: 600;
   color: var(--global-theme-color);
 }
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
+  .publications ol.bibliography {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
   .publications ol.bibliography {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1083,22 +1088,25 @@ li,
   }
 }
 
-// A page banner (SIG-SAIA): full width under the page title, like the home page photo
-body:has(.vb-page-banner) {
-  overflow-x: clip;
+// A banner like the home page's on another page (SIG-SAIA): the page's own title is hidden, as the banner
+// carries the name
+body:has(.vb-hero-page) .post-header {
+  display: none;
 }
-.vb-page-banner {
-  display: block;
-  width: 100vw;
-  max-width: none;
-  height: min(40vh, 340px);
-  margin: 0.5rem calc(50% - 50vw) 2rem;
-  object-fit: cover;
-  object-position: center 25%;
+.vb-hero.vb-hero-page {
+  height: min(50vh, 420px);
+  margin-bottom: 2.5rem;
+  img {
+    object-position: center 25%;
+  }
 }
-@media (max-width: 575.98px) {
-  .vb-page-banner {
-    height: 200px;
+@media (max-width: 767.98px) {
+  .vb-hero.vb-hero-page {
+    height: auto;
+    margin-bottom: 2rem;
+    img {
+      height: 200px;
+    }
   }
 }
 

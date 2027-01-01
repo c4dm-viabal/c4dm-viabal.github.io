@@ -7,7 +7,20 @@ nav: true
 nav_order: 6
 ---
 
-<img class="vb-page-banner" src="/assets/img/SIG-SAIA.jpg" alt="Dome of loudspeakers">
+<!-- Banner like the home page: the photo full width, with the group's name and buttons over it in white -->
+<section class="vb-hero vb-hero-page">
+  <img src="/assets/img/SIG-SAIA.jpg" alt="Dome of loudspeakers">
+  <div class="vb-hero-text">
+    <div class="vb-hero-inner">
+      <p class="vb-eyebrow">SIG-SAIA</p>
+      <h1>Special Interest Group in Spatial Acoustics and Immersive Audio</h1>
+      <div class="vb-btns">
+        <a class="vb-btn vb-btn-main" href="https://groups.google.com/g/sig-saia/about">Join the mailing list</a>
+        <a class="vb-btn vb-btn-ghost" href="#past-meet-ups">Past meet-ups</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 The Special Interest Group in Spatial Acoustics and Immersive Audio (SIG-SAIA) brings together researchers, practitioners and end-users from academia and industry who work on the spatial side of audio and acoustics.
 
