@@ -6,7 +6,7 @@ question: We investigated how individual microphones placed around a room could 
 details:
   - "Online Speech Enhancement in Scenarios with Low Direct-to-Reverberant Ratio"
   - L-Acoustics UK Ltd · 2024–25 · £65,621
-  - Emmanouil Benetos (PI) · Aidan Hogg (Co-Investigator) · begun before VIABAL's launch
+  - Emmanouil Benetos (PI) · Aidan Hogg (Co-Investigator)
 img: assets/img/projects/l-acoustics-facilities.webp
 img_alt: A dark listening room with a row of tall column loudspeakers along one wall and an armchair facing them
 importance: 1
