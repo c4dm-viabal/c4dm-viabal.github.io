@@ -518,6 +518,14 @@ html[data-theme="dark"] .partner-logos a {
     border-radius: 12px;
   }
 }
+// portrait photos (image_whole: true): the whole photo, centred, rather than a wide crop through the face
+.vb-news-figure.vb-news-figure-whole img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 0 auto;
+}
 .vb-news-item .post-content {
   font-size: 1.05rem;
 }

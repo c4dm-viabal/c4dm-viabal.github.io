@@ -13,8 +13,14 @@ layout: default
 
   <article class="post-content">
     {% if page.image %}
-      <figure class="vb-news-figure">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+      <figure class="vb-news-figure{% if page.image_whole %} vb-news-figure-whole{% endif %}">
+        <img
+          src="{{ page.image | relative_url }}"
+          alt="{{ page.image_alt | default: page.title | escape }}"
+          {% if page.image_position %}
+            style="object-position: {{ page.image_position }}"
+          {% endif %}
+        >
       </figure>
     {% endif %}
     {{ content }}
