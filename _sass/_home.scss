@@ -558,6 +558,40 @@ html[data-theme="dark"] .partner-logos a {
 .news-cards a:hover {
   text-decoration: none;
 }
+// News cards: the same look as the paper cards (thin border, rounded corners, no shadow), with the date just
+// above the title (the gap came from the home page's section-heading spacing reaching the card titles)
+.news-cards .card {
+  border: 1px solid var(--global-divider-color) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.news-cards a:hover .card {
+  transform: translateY(-2px);
+  border-color: var(--global-text-color-light) !important;
+}
+.news-cards .card-img-top {
+  border-radius: 0 !important;
+}
+.news-cards .card .card-body {
+  padding: 14px 16px 16px;
+}
+.news-cards .news-card-date {
+  margin-bottom: 0.2rem;
+}
+.vb-home article .news-cards h2.card-title,
+.news-cards h2.card-title {
+  margin: 0 0 0.45rem;
+}
+@media (max-width: 767.98px) {
+  // on phones a shorter picture, so each item doesn't fill the screen
+  .news-cards .news-card-img {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
 
 // Publications (VIABAL's own look): a soft green filter panel, years as section labels, and papers as
 // picture cards in a grid (two across on wide screens), each with its type on the picture
@@ -840,4 +874,61 @@ li,
 }
 .vb-nowrap {
   white-space: nowrap;
+}
+
+// Selected publications on the home page: a compact list (small picture, then the paper) instead of the big
+// cards used on the Publications page, so the section doesn't dominate the page
+.vb-selected .publications ol.bibliography {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.vb-selected .publications ol.bibliography > li {
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.vb-selected .publications ol.bibliography > li:first-child {
+  border-top: 1px solid var(--global-divider-color);
+}
+.vb-selected .publications .pub-tile {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.vb-selected .publications .pub-tile:hover {
+  transform: none;
+  box-shadow: none;
+}
+.vb-selected .publications .pub-tile > .abbr {
+  flex: 0 0 168px;
+  width: 168px;
+  max-width: 168px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.vb-selected .publications .pub-tile > [id] {
+  flex: 1;
+  width: auto;
+  padding: 0 !important;
+}
+.vb-selected .publications .pub-type,
+.vb-selected .publications .pub-noimg span,
+.vb-selected .publications .badges {
+  display: none;
+}
+.vb-selected .publications .pub-tile .links {
+  padding-top: 0.5rem;
+}
+@media (max-width: 575.98px) {
+  .vb-selected .publications .pub-tile {
+    gap: 12px;
+  }
+  .vb-selected .publications .pub-tile > .abbr {
+    flex-basis: 92px;
+    width: 92px;
+    max-width: 92px;
+  }
 }

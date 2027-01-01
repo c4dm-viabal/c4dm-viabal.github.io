@@ -232,6 +232,14 @@ let determineComputedTheme = () => {
 };
 
 let initTheme = () => {
+  // VIABAL, once per browser: the old theme code saved "system" for every visitor without them choosing it,
+  // so clear that once and let the light default apply. Anyone who picked dark keeps dark.
+  try {
+    if (localStorage.getItem("viabal-theme-reset") !== "1") {
+      if (localStorage.getItem("theme") === "system") localStorage.removeItem("theme");
+      localStorage.setItem("viabal-theme-reset", "1");
+    }
+  } catch (e) {}
   let themeSetting = determineThemeSetting();
 
   setThemeSetting(themeSetting);

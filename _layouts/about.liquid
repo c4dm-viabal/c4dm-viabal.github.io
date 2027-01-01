@@ -62,7 +62,8 @@ layout: default
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected publications</a>
       </h2>
-      {% include selected_papers.liquid %}
+      <div class="vb-selected">{% include selected_papers.liquid %}</div>
+      <p><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
     {% endif %}
 
     <!-- Partners and funders -->

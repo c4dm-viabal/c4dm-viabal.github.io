@@ -44,8 +44,9 @@
     var frame = function (t) {
       if (!touched && visible && !still && mv.loaded) {
         if (t0 === null) t0 = t;
-        // sways either side of a three-quarter view (35deg), not face on
-        var a = 35 + 16 * Math.sin((((t - t0) / 1000) * 2 * Math.PI) / 10);
+        // starts at a three-quarter view (35deg) and sways between 25 and 45deg; dragging is limited to
+        // 45deg either side of face on, past which the flat base of the scan shows
+        var a = 35 + 10 * Math.sin((((t - t0) / 1000) * 2 * Math.PI) / 10);
         mv.cameraOrbit = a.toFixed(2) + "deg 80deg auto";
       }
       requestAnimationFrame(frame);
