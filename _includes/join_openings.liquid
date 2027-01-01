@@ -1,0 +1,43 @@
+{% comment %}
+  Filled automatically from news items with an `expires` date (their closing date) that has not yet passed.
+  The script below also removes any that close between rebuilds of the site.
+{% endcomment %}
+{% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
+{% assign openings = '' | split: '' %}
+{% assign sorted_news = site.news | sort: 'date' | reverse %}
+{% for item in sorted_news %}
+  {% if item.expires %}
+    {% assign expires = item.expires | date: '%Y%m%d' | plus: 0 %}
+    {% if expires >= today %}{% assign openings = openings | push: item %}{% endif %}
+  {% endif %}
+{% endfor %}
+
+<div class="vb-openings-wrap">
+  <ul class="vb-openings" id="vb-openings">
+    {% for item in openings %}
+      <li data-expires="{{ item.expires | date: '%Y-%m-%d' }}">
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        <span class="vb-openings-date">Closes {{ item.expires | date: '%-d %B %Y' }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <p
+    id="vb-no-openings"
+    {% if openings.size > 0 %}
+      hidden
+    {% endif %}
+  >
+    There are no open positions at the moment, but we are always glad to hear from you. New vacancies are announced in our <a href="/news/">news</a>.
+  </p>
+
+  <script>
+    (function () {
+      var today = new Date().toISOString().slice(0, 10);
+      var list = document.getElementById('vb-openings');
+      Array.prototype.slice.call(list.children).forEach(function (li) {
+        if (li.getAttribute('data-expires') < today) li.remove();
+      });
+      if (!list.children.length) document.getElementById('vb-no-openings').hidden = false;
+    })();
+  </script>
+</div>

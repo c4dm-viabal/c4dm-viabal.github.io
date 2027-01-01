@@ -1,0 +1,40 @@
+{% comment %}
+  Selected student projects, from _data/student_projects.yml (kept in an include so the link checker, which reads
+  the pages' source, does not try to follow the Liquid links)
+{% endcomment %}
+<div class="vb-student-list">
+  {%- for group in site.data.student_projects -%}
+    {%- assign shown = group.projects | where: 'visible', true -%}
+    {%- if shown.size > 0 -%}
+      <details
+        class="vb-student-year"
+        {% if forloop.first %}
+          open
+        {% endif %}
+      >
+        <summary>{{ group.year }}</summary>
+        <ul class="vb-student-projects">
+          {%- for p in shown -%}
+            <li>
+              <span class="vb-student-name">{{ p.name }}</span> <span class="vb-student-programme">· {{ p.programme }}</span
+              ><span class="vb-student-title">{{ p.title }}</span>
+              {%- if p.code or p.demo or p.paper -%}
+                <span class="vb-student-links">
+                  {%- if p.paper -%}
+                    <a href="{{ p.paper }}">Paper</a>
+                  {%- endif -%}
+                  {%- if p.code -%}
+                    <a href="{{ p.code }}">Code</a>
+                  {%- endif -%}
+                  {%- if p.demo -%}
+                    <a href="{{ p.demo }}">Demo</a>
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

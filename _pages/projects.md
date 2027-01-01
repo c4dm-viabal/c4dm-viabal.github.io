@@ -63,3 +63,14 @@ horizontal: false
   {% endif %}
 {% endif %}
 </div>
+
+<!-- Selected student projects (data in _data/student_projects.yml) -->
+<div class="projects vb-projects-more">
+  <a id="student-projects" href=".#student-projects">
+    <h2 class="category">Student projects</h2>
+  </a>
+<p class="vb-student-intro">A selection of undergraduate and master's research projects supervised by VIABAL academics across spatial audio, acoustics, signal processing and auditory perception.</p>
+
+{% include student_projects.liquid %}
+
+</div>
