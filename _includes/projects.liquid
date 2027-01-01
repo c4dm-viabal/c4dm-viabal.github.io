@@ -13,7 +13,7 @@
           loading="eager"
           path=project.img
           sizes = "250px"
-          alt="project thumbnail"
+          alt="{{ project.title | escape }}"
           class=project_img_class
         %}
       {% endif %}

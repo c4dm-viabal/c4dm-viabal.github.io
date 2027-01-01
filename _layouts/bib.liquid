@@ -96,8 +96,9 @@
         {% else %}
           {% assign preview_class = 'preview z-depth-1 rounded' %}
         {% endif %}
+        {% assign preview_alt = 'Figure from the paper: ' | append: entry.title %}
         {% if entry.preview contains '://' %}
-          <img class="{{ preview_class }}" src="{{ entry.preview }}">
+          <img class="{{ preview_class }}" src="{{ entry.preview }}" alt="{{ preview_alt | escape }}">
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
           {%
@@ -106,7 +107,7 @@
             path=entry_path
             sizes = "200px"
             class=preview_class
-            alt=entry.preview
+            alt=preview_alt
           %}
         {% endif %}
       {% else %}

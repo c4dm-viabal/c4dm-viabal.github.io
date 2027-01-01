@@ -84,7 +84,7 @@ body:has(.vb-hero) {
 .vb-hero {
   position: relative;
   margin: -3rem calc(50% - 50vw) 0;
-  height: min(58vh, 500px);
+  height: min(50vh, 420px); // the same height as the SIG-SAIA banner
   min-height: 360px;
   overflow: hidden;
   background: #111;
@@ -94,7 +94,9 @@ body:has(.vb-hero) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 45%;
+    // keeps Aidan's and Johan's faces above the heading at any screen width: the picture's top edge moves up
+    // by 21.86% of the screen width (the faces' height in the photo) less 40px, never leaving a gap at the bottom
+    object-position: 50% min(0px, max(40px - 21.86vw, 420px - 54.66vw));
   }
   &::after {
     content: "";
@@ -945,6 +947,9 @@ li,
   .preview {
     padding: 6px;
   }
+  .preview.vb-cover {
+    padding: 0; // photos fill the thumbnail right to its edge
+  }
 }
 .vb-selected .publications .pub-tile > [id] {
   flex: 1;
@@ -1135,7 +1140,6 @@ body:has(.vb-hero-page) .post-header {
     linear-gradient(180deg, rgba(0, 0, 0, 0.1) 20%, rgba(5, 20, 10, 0.8) 100%);
 }
 .vb-hero.vb-hero-page {
-  height: min(50vh, 420px);
   margin-bottom: 2.5rem;
   img {
     object-position: center 25%;

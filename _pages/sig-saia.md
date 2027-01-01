@@ -28,17 +28,6 @@ The Special Interest Group in Spatial Acoustics and Immersive Audio (SIG-SAIA) b
 
 SIG-SAIA started as a special interest group within the [UK Acoustics Network (UKAN)](https://acoustics.ac.uk/) and now runs as an independent group.
 
-## Join the mailing list
-
-The SIG-SAIA mailing list is a Google Group. Members receive announcements about meet-ups, seminars, workshops, jobs and calls for papers, and can post to the list.
-
-You can join in either of the following ways:
-
-- **With a Google account:** sign in, visit [groups.google.com/g/sig-saia/about](https://groups.google.com/g/sig-saia/about) and click **Join group**.
-- **Without a Google account:** send a blank email to [sig-saia+subscribe@googlegroups.com](mailto:sig-saia+subscribe@googlegroups.com) from the address you wish to subscribe, then reply to the confirmation email.
-
-To leave, send a blank email to [sig-saia+unsubscribe@googlegroups.com](mailto:sig-saia+unsubscribe@googlegroups.com) or use the link at the bottom of any list email.
-
 ## What we cover
 
 - **Acquisition:** microphone arrays, beamforming, direction-of-arrival estimation and 6DoF sound field capture.
@@ -49,41 +38,6 @@ To leave, send a blank email to [sig-saia+unsubscribe@googlegroups.com](mailto:s
 ## What we do
 
 We run topic-focused meet-ups for members, a yearly workshop or showcase, and a seminar series. We also organise joint events with groups such as Immerse UK, the AES, the IEEE and the Institute of Acoustics, along with training events aimed at early-career researchers.
-
-## Coordinators
-
-- [Dr Aidan Hogg](https://aidanhogg.uk/), Queen Mary University of London
-- [Prof Lorenzo Picinali](https://profiles.imperial.ac.uk/l.picinali), Imperial College London
-- [Prof Filippo Fazi](https://www.southampton.ac.uk/vaae/about/staff/fmf205_ffazi.page), University of Southampton (ISVR)
-- [Dr Jacob Hollebon](https://www.linkedin.com/in/jakehollebon/), Audioscenic
-
-## Jobs
-
-<div class="job" data-closes="2026-12-08">
-  <div class="row">
-    <div class="col-sm-5 job-image">
-      <img src="/assets/img/HRTF_personalization.png" alt="A listener being aligned with laser guides for an HRTF measurement" class="img-fluid rounded" data-zoomable loading="lazy">
-    </div>
-    <div class="col-sm-7 job-body">
-      <h3>Postdoctoral Research Associate – Spatial Hearing and Machine Learning</h3>
-      <p class="job-meta">Queen Mary University of London. Closing date: 8 December 2026</p>
-      <p>A 36-month position working with Dr Aidan Hogg on the EPSRC-funded project <em>Spatial Hearing Augmentation to Improve Hearing Assistive Technology</em>, which investigates whether enhanced artificial spatial hearing cues can improve sound localisation, speech understanding in noise and situational awareness for people with hearing loss.</p>
-      <details>
-        <summary>Details</summary>
-        <ul>
-          <li><strong>Department:</strong> School of Electronic Engineering and Computer Science, Centre for Multimodal AI</li>
-          <li><strong>Contract:</strong> Full-time, fixed-term (36 months)</li>
-          <li><strong>Salary:</strong> £39,187–£47,550 per annum</li>
-          <li><strong>Reference:</strong> 11997</li>
-        </ul>
-        <p>The successful candidate will develop personalised head-related transfer function (HRTF) models, apply machine learning and auditory-model optimisation techniques, and design perceptual experiments to evaluate spatial hearing augmentation, in collaboration with Imperial College London and Eargym Ltd.</p>
-        <p>We are looking for candidates with a PhD (or close to completion), or equivalent research experience, in acoustics, audio signal processing, machine learning, hearing science or a related field. Experience with spatial audio, HRTFs, Python/MATLAB and machine learning is particularly relevant.</p>
-      </details>
-      <p class="job-apply"><a href="https://qmul-jobs.tal.net/vx/lang-en-GB/mobile-1/appcentre-1/brand-4/user-155681/candidate/so/pm/1/pl/3/opp/11997-Postdoctoral-Research-Associate/en-GB">Apply on the Queen Mary jobs site</a>. For informal enquiries, email <a href="mailto:a.hogg@qmul.ac.uk">a.hogg@qmul.ac.uk</a>.</p>
-    </div>
-  </div>
-</div>
-<p class="no-jobs" hidden>There are no open positions at the moment. New vacancies are announced on the mailing list.</p>
 
 ## Upcoming events
 
@@ -129,6 +83,52 @@ We run topic-focused meet-ups for members, a yearly workshop or showcase, and a 
     hideExpired(".event[data-ends]", "data-ends", ".no-events");
   });
 </script>
+
+## Join the mailing list
+
+The SIG-SAIA mailing list is a Google Group. Members receive announcements about meet-ups, seminars, workshops, jobs and calls for papers, and can post to the list.
+
+You can join in either of the following ways:
+
+- **With a Google account:** sign in, visit [groups.google.com/g/sig-saia/about](https://groups.google.com/g/sig-saia/about) and click **Join group**.
+- **Without a Google account:** send a blank email to [sig-saia+subscribe@googlegroups.com](mailto:sig-saia+subscribe@googlegroups.com) from the address you wish to subscribe, then reply to the confirmation email.
+
+To leave, send a blank email to [sig-saia+unsubscribe@googlegroups.com](mailto:sig-saia+unsubscribe@googlegroups.com) or use the link at the bottom of any list email.
+
+## Jobs
+
+<div class="job" data-closes="2026-12-08">
+  <div class="row">
+    <div class="col-sm-5 job-image">
+      <img src="/assets/img/HRTF_personalization.png" alt="A listener being aligned with laser guides for an HRTF measurement" class="img-fluid rounded" data-zoomable loading="lazy">
+    </div>
+    <div class="col-sm-7 job-body">
+      <h3>Postdoctoral Research Associate – Spatial Hearing and Machine Learning</h3>
+      <p class="job-meta">Queen Mary University of London. Closing date: 8 December 2026</p>
+      <p>A 36-month position working with Dr Aidan Hogg on the EPSRC-funded project <em>Spatial Hearing Augmentation to Improve Hearing Assistive Technology</em>, which investigates whether enhanced artificial spatial hearing cues can improve sound localisation, speech understanding in noise and situational awareness for people with hearing loss.</p>
+      <details>
+        <summary>Details</summary>
+        <ul>
+          <li><strong>Department:</strong> School of Electronic Engineering and Computer Science, Centre for Multimodal AI</li>
+          <li><strong>Contract:</strong> Full-time, fixed-term (36 months)</li>
+          <li><strong>Salary:</strong> £39,187–£47,550 per annum</li>
+          <li><strong>Reference:</strong> 11997</li>
+        </ul>
+        <p>The successful candidate will develop personalised head-related transfer function (HRTF) models, apply machine learning and auditory-model optimisation techniques, and design perceptual experiments to evaluate spatial hearing augmentation, in collaboration with Imperial College London and Eargym Ltd.</p>
+        <p>We are looking for candidates with a PhD (or close to completion), or equivalent research experience, in acoustics, audio signal processing, machine learning, hearing science or a related field. Experience with spatial audio, HRTFs, Python/MATLAB and machine learning is particularly relevant.</p>
+      </details>
+      <p class="job-apply"><a href="https://qmul-jobs.tal.net/vx/lang-en-GB/mobile-1/appcentre-1/brand-4/user-155681/candidate/so/pm/1/pl/3/opp/11997-Postdoctoral-Research-Associate/en-GB">Apply on the Queen Mary jobs site</a>. For informal enquiries, email <a href="mailto:a.hogg@qmul.ac.uk">a.hogg@qmul.ac.uk</a>.</p>
+    </div>
+  </div>
+</div>
+<p class="no-jobs" hidden>There are no open positions at the moment. New vacancies are announced on the mailing list.</p>
+
+## Coordinators
+
+- [Dr Aidan Hogg](https://aidanhogg.uk/), Queen Mary University of London
+- [Prof Lorenzo Picinali](https://profiles.imperial.ac.uk/l.picinali), Imperial College London
+- [Prof Filippo Fazi](https://www.southampton.ac.uk/vaae/about/staff/fmf205_ffazi.page), University of Southampton (ISVR)
+- [Dr Jacob Hollebon](https://www.linkedin.com/in/jakehollebon/), Audioscenic
 
 ## Partner initiatives
 
