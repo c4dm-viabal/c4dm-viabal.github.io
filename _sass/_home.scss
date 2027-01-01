@@ -1431,48 +1431,6 @@ body:has(.vb-hero-page) .post-header {
   margin-top: 1rem;
 }
 
-// People: a person's research in a drop-down under their bio (e.g. Rashad's PhD)
-.vb-research-more {
-  margin-top: 0.4rem;
-  border-top: 1px solid var(--global-divider-color);
-  border-bottom: 1px solid var(--global-divider-color);
-  summary {
-    padding: 0.55rem 0;
-    color: var(--global-theme-color);
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .vb-research-more-body {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 1.2rem;
-    align-items: start;
-    padding: 0.3rem 0 0.9rem;
-    img {
-      width: 100%;
-      padding: 5px;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 8px;
-      background: #fff;
-    }
-    p {
-      font-size: 0.95rem;
-    }
-  }
-  .vb-research-more-title {
-    margin-bottom: 0.4rem;
-    font-weight: 600;
-  }
-}
-@media (max-width: 575.98px) {
-  .vb-research-more .vb-research-more-body {
-    grid-template-columns: 1fr;
-    img {
-      max-width: 200px;
-    }
-  }
-}
-
 // Join us: more room between sections, each under a thin line, and a slightly larger opening paragraph
 article:has(#vb-openings) {
   h2 {
