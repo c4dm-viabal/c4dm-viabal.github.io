@@ -289,7 +289,6 @@ body:has(.vb-hero) {
 .vb-featured {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  margin-top: 2.75rem;
   border: 1px solid var(--global-divider-color);
   border-radius: 14px;
   overflow: hidden;
@@ -298,7 +297,7 @@ body:has(.vb-hero) {
 .vb-ear {
   position: relative;
   min-height: 360px;
-  background: radial-gradient(circle at 50% 42%, #fbfdfb 0%, #eaf3ec 70%, #e2eee5 100%);
+  background: radial-gradient(circle at 50% 40%, #2f3d33 0%, #1a221d 65%, #131915 100%); // dark stage so the green ear stands out
 }
 .vb-ear-poster,
 .vb-ear model-viewer {
@@ -324,8 +323,8 @@ body:has(.vb-hero) {
   bottom: 12px;
   transform: translateX(-50%);
   font-size: 12px;
-  color: #4f6b58;
-  background: unquote("rgba(255, 255, 255, 0.85)"); // unquoted: the build turned it into an invalid hsla() colour
+  color: #d5e2d8;
+  background: #2b372f;
   padding: 3px 10px;
   border-radius: 999px;
   transition: opacity 0.6s;
@@ -343,7 +342,7 @@ body:has(.vb-hero) {
   right: 12px;
   top: 10px;
   font-size: 11px;
-  color: #7d8f83;
+  color: #8ea294;
 }
 .vb-featured-body {
   padding: 26px 30px;
@@ -355,14 +354,6 @@ body:has(.vb-hero) {
   p {
     font-weight: 300;
   }
-}
-.vb-tag {
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--global-theme-color);
-  font-weight: 500 !important;
-  margin-bottom: 4px;
 }
 .vb-meta {
   color: var(--global-text-color-light);
@@ -441,9 +432,6 @@ body:has(.vb-hero) {
   font-size: 0.8rem;
   color: var(--global-text-color-light);
   margin-bottom: 10px;
-}
-html[data-theme="dark"] .vb-ear {
-  background: radial-gradient(circle at 50% 42%, #2b332e 0%, #1f2622 75%);
 }
 @media (max-width: 767.98px) {
   .vb-featured {
@@ -819,4 +807,29 @@ html[data-theme="dark"] .partner-logos a {
     line-height: 1.35;
     opacity: 0.95;
   }
+}
+
+// Line breaks across the site: headings and short titles split into even lines instead of leaving one word
+// on its own; running text avoids a lone last word where the browser supports it
+h1,
+h2,
+h3,
+h4,
+h5,
+.card-title,
+.post-title,
+.post-description,
+.publications .pub-tile .title,
+.vb-theme-title {
+  text-wrap: balance;
+}
+p,
+li,
+.periodical,
+.author,
+.vb-theme-text {
+  text-wrap: pretty;
+}
+.vb-nowrap {
+  white-space: nowrap;
 }
