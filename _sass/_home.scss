@@ -1431,20 +1431,22 @@ body:has(.vb-hero-page) .post-header {
   margin-top: 1rem;
 }
 
-// Join us: more room between sections, each under a thin line, and a slightly larger opening paragraph
-article:has(#vb-openings) {
-  h2 {
-    margin: 2.6rem 0 0.7rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--global-divider-color);
-    font-size: 1.45rem;
-    font-weight: 500;
-  }
-  p {
-    line-height: 1.7;
-  }
-  > p:first-child {
-    margin-bottom: 0;
-    font-size: 1.1rem;
-  }
+// Join us and SIG-SAIA: more room between sections, each under a thin line, with calmer headings
+article:has(#vb-openings) h2,
+body:has(.vb-hero-page) article h2 {
+  margin: 2.6rem 0 0.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+article:has(#vb-openings) p,
+body:has(.vb-hero-page) article p,
+body:has(.vb-hero-page) article li {
+  line-height: 1.7;
+}
+// Join us: a slightly larger opening paragraph
+article:has(#vb-openings) > p:first-child {
+  margin-bottom: 0;
+  font-size: 1.1rem;
 }
