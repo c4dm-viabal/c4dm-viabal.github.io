@@ -17,6 +17,8 @@ nav_order: 6
       <div class="vb-btns">
         <a class="vb-btn vb-btn-main" href="https://groups.google.com/g/sig-saia/about">Join the mailing list</a>
         <a class="vb-btn vb-btn-ghost" href="#past-meet-ups">Past meet-ups</a>
+        <a class="vb-btn vb-btn-ghost" href="#jobs">Jobs</a>
+        <a class="vb-btn vb-btn-ghost" href="#upcoming-events">Upcoming events</a>
       </div>
     </div>
   </div>

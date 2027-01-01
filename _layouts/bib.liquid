@@ -246,7 +246,7 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
@@ -399,19 +399,14 @@
             <a
               href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ entry.scholar_userid }}&citation_for_view={{ entry.scholar_userid }}:{{ entry.google_scholar_id }}"
               aria-label="Google Scholar link"
-              role="button"
+              class="vb-scholar"
             >
-              <!-- green to match the site, with the Scholar logo in dark grey -->
+              <!-- a small grey pill with the Scholar logo, in place of the shields.io badge -->
+              <i class="ai ai-google-scholar" aria-hidden="true"></i>
               {% if gs_citations != '' %}
-                <img
-                  src="https://img.shields.io/badge/scholar-{{ gs_citations }}-009f06?logo=googlescholar&logoColor=9a9a9a&labelColor=beige"
-                  alt="{{ gs_citations }} Google Scholar citations"
-                >
+                Cited by {{ gs_citations }}
               {% else %}
-                <img
-                  src="https://img.shields.io/badge/scholar-view-009f06?logo=googlescholar&logoColor=9a9a9a&labelColor=beige"
-                  alt="View on Google Scholar"
-                >
+                Google Scholar
               {% endif %}
             </a>
           {% endif %}

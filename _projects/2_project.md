@@ -7,6 +7,14 @@ importance: 1
 category: current
 ---
 
+<figure class="vb-project-figure vb-project-figure-wide">
+  <img
+    src="/assets/img/projects/hrtf-upsampling-overview.webp"
+    alt="From a full HRTF measurement of 1,550 directions, only 20 positions are kept; a GAN then upsamples them to 1,280 positions on a flattened cube"
+  >
+  <figcaption>From 20 measured positions back to 1,280 with a GAN. Images adapted from Hogg et al., <a href="https://doi.org/10.1109/TASLP.2024.3375635">IEEE/ACM TASLP 2024</a>.</figcaption>
+</figure>
+
 Personalised head-related transfer functions (HRTFs) can improve spatial localisation and immersion, but obtaining a sufficiently dense set of individual measurements is time-consuming and requires specialist facilities. Aidan Hogg's research develops machine-learning methods for reconstructing high-spatial-resolution HRTFs from only a small number of measured directions, making personalised spatial audio more practical and scalable.
 
 This research has progressed from generative adversarial networks operating on spatial and spherical-harmonic representations, through denoising and autoencoder-based approaches, to spatially aware transformer architectures. The work considers not only spectral reconstruction accuracy, but also spatial consistency and perceptually relevant evaluation.

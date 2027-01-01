@@ -794,11 +794,29 @@ html[data-theme="dark"] .partner-logos a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--global-divider-color);
+  margin-top: 8px;
   > * {
     margin: 0 !important;
+  }
+}
+// Google Scholar link: a small grey pill with the Scholar logo, quieter than the green link buttons
+.publications .pub-tile .badges .vb-scholar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.18rem 0.7rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color-light) !important;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none;
+  .ai {
+    font-size: 0.9rem;
+  }
+  &:hover {
+    border-color: var(--global-text-color-light);
+    color: var(--global-text-color) !important;
   }
 }
 .publications .pub-tile .links .btn:hover {
@@ -1158,4 +1176,49 @@ body:has(.vb-hero-page) .post-header {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis; // long repository names end in "…" rather than wrapping mid-word
+}
+
+// Project pages: a figure at the top on a white panel, and the selected papers as a list with lines between
+.vb-project-figure {
+  margin: 0.5rem 0 2rem;
+  padding: 18px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  img {
+    max-width: 100%;
+    max-height: 340px;
+    width: auto;
+  }
+}
+#selected-publications + ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+  li:last-child {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
+// the wide overview picture at the top of a project page: no panel or border, just the picture and a credit
+.vb-project-figure.vb-project-figure-wide {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  img {
+    width: 100%;
+    max-height: none;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--global-text-color-light);
+    font-size: 0.8rem;
+  }
 }
