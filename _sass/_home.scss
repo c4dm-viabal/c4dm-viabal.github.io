@@ -659,9 +659,15 @@ html[data-theme="dark"] .partner-logos a {
     outline: none;
     border-color: var(--global-text-color-light);
   }
+  // more room inside the round ends, so the text doesn't crowd the edge (browsers add a few pixels of their own
+  // inside a drop-down, so it gets a little less, and the text in all five boxes lines up)
+  select {
+    padding-left: 1.2rem;
+    padding-right: 1.1rem;
+  }
   input {
     grid-column: 1 / 4;
-    padding-left: 1.4rem; // more room inside the round end, so the text doesn't crowd the edge
+    padding-left: 1.4rem;
   }
   button {
     cursor: pointer;
@@ -690,6 +696,10 @@ html[data-theme="dark"] .partner-logos a {
       min-height: 46px;
       padding: calc(0.6rem + 1px) 0.9rem calc(0.6rem - 1px);
       font-size: 1rem;
+    }
+    select {
+      padding-left: 1.2rem;
+      padding-right: 1.1rem;
     }
     input {
       padding-left: 1.4rem;
