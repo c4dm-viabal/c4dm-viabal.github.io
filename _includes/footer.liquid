@@ -49,6 +49,16 @@
           </a>
         </div>
       </div>
+      <script>
+        // the scrollbar's width, for the full-width banners (see --vb-sb in _home.scss)
+        (function () {
+          function sb() {
+            document.documentElement.style.setProperty('--vb-sb', window.innerWidth - document.documentElement.clientWidth + 'px');
+          }
+          sb();
+          window.addEventListener('resize', sb);
+        })();
+      </script>
       <!-- each part kept whole, so on a phone the footer breaks between parts, not inside them -->
       <span class="vb-nowrap"
         >&copy; Copyright {{ site.time | date: '%Y' }}

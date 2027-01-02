@@ -35,6 +35,12 @@ html[data-theme="dark"] {
   .vb-brand-sub {
     display: none;
   }
+  // the header uses the whole width here, so the full menu, Join us included, fits on one line
+  #navbar > .container {
+    max-width: 100%;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 @media (min-width: 1200px) {
   #navbar > .container {
@@ -76,9 +82,15 @@ html[data-theme="dark"] {
 body:has(.vb-hero) {
   overflow-x: clip;
 }
+// 100vw counts the scrollbar where a browser shows one (e.g. a Mac with a mouse), which pushed the banner half a
+// scrollbar past the left edge and its text out of line with the page. The footer script measures the scrollbar into
+// --vb-sb; the default is written as a calculation because the build's minifier breaks a bare 0px.
+:root {
+  --vb-sb: calc(100vw - 100vw);
+}
 .vb-hero {
   position: relative;
-  margin: -3rem calc(50% - 50vw) 0;
+  margin: -3rem calc(50% - 50vw + var(--vb-sb) / 2) 0;
   height: min(50vh, 420px); // the same height as the SIG-SAIA banner
   min-height: 360px;
   overflow: hidden;
@@ -1440,14 +1452,6 @@ body:has(.vb-hero-page) .post-header {
   color: var(--global-text-color-light);
   font-size: 0.78rem;
   font-weight: 500;
-}
-
-// "Join us" fits in the menu on wide screens and in the phone menu; between 992 and 1199px the menu would wrap onto
-// two lines, so it is left out there (Join us is also linked from the home page and the People page)
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  #navbarNav .nav-item:has(> a[href$="/join/"]) {
-    display: none;
-  }
 }
 
 // People: selected student projects, a compact list per year that opens and closes, kept quieter than the team
