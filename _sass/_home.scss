@@ -649,6 +649,7 @@ html[data-theme="dark"] .partner-logos a {
   }
   input {
     grid-column: 1 / 4;
+    padding-left: 1.4rem; // more room inside the round end, so the text doesn't crowd the edge
   }
   button {
     cursor: pointer;
@@ -677,6 +678,9 @@ html[data-theme="dark"] .partner-logos a {
       min-height: 46px;
       padding: calc(0.6rem + 1px) 0.9rem calc(0.6rem - 1px);
       font-size: 1rem;
+    }
+    input {
+      padding-left: 1.4rem;
     }
     input,
     button {
