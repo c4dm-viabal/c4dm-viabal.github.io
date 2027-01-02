@@ -12,12 +12,18 @@
           open
         {% endif %}
       >
-        <summary>{{ group.year }}</summary>
+        {%- comment -%} shown as the academic year, e.g. year 2026 → 2025–26 {%- endcomment -%}
+        {%- assign start_year = group.year | minus: 1 -%}
+        {%- assign end_year = group.year | modulo: 100 | prepend: '0' | slice: -2, 2 -%}
+        <summary>{{ start_year }}–{{ end_year }}</summary>
         <ul class="vb-student-projects">
           {%- for p in shown -%}
             <li>
               <span class="vb-student-name">{{ p.name }}</span> <span class="vb-student-programme">· {{ p.programme }}</span
               ><span class="vb-student-title">{{ p.title }}</span>
+              {%- if p.supervisor -%}
+                <span class="vb-student-supervisor">Supervised by {{ p.supervisor }}</span>
+              {%- endif -%}
               {%- if p.code or p.demo or p.paper -%}
                 <span class="vb-student-links">
                   {%- if p.paper -%}

@@ -627,14 +627,15 @@ html[data-theme="dark"] .partner-logos a {
 .pub-filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin: 1rem 0 0.4rem;
   select,
   input,
   button {
     font: inherit;
-    font-size: 0.9rem;
-    padding: calc(0.45rem + 1px) 0.9rem calc(0.45rem - 1px); // text centred: Roboto sits slightly high
+    font-size: 1rem;
+    min-height: 44px;
+    padding: calc(0.55rem + 1px) 1rem calc(0.55rem - 1px); // text centred: Roboto sits slightly high
     border: 1px solid var(--global-divider-color);
     border-radius: 999px;
     background: var(--global-bg-color);
@@ -666,8 +667,17 @@ html[data-theme="dark"] .partner-logos a {
   display: none !important;
 }
 @media (max-width: 767.98px) {
+  // phones and tablets: bigger boxes that are easy to tap (16px text also stops iPhones zooming in on tap)
   .pub-filters {
     grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    select,
+    input,
+    button {
+      min-height: 46px;
+      padding: calc(0.6rem + 1px) 0.9rem calc(0.6rem - 1px);
+      font-size: 1rem;
+    }
     input,
     button {
       grid-column: 1 / -1;
@@ -1431,6 +1441,12 @@ body:has(.vb-hero-page) .post-header {
     display: block;
     margin-top: 0.1rem;
     font-size: 0.95rem;
+  }
+  .vb-student-supervisor {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--global-text-color-light);
+    font-size: 0.82rem;
   }
   .vb-student-links {
     display: flex;

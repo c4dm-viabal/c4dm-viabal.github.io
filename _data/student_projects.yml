@@ -1,5 +1,5 @@
-# Selected undergraduate and master's projects, shown at the bottom of the People page.
-# Years newest first; within a year, master's students first, then undergraduates.
+# Selected undergraduate and master's projects, shown under Student projects on the Projects page.
+# `year` is the year the project finished (shown as the academic year: 2026 → 2025–26). Years newest first; within a year, master's students first, then undergraduates.
 # Fields: name, programme, title, supervisor, visible (false keeps a record ready but hidden),
 # title_confirmed (false = working title, to check against the submitted dissertation),
 # and optional links: code, demo, paper.
