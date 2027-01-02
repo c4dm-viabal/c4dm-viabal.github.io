@@ -34,6 +34,60 @@
     color: inherit;
     font-size: inherit;
   }
+  /* page numbers under the News page (kept here, not in the stylesheet, because the buttons are made by the script) */
+  .vb-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 2.2rem 0 0.5rem;
+  }
+  .vb-pager:empty {
+    display: none;
+  }
+  #vb-news-list {
+    scroll-margin-top: 80px; /* clear of the menu bar when a page number scrolls back up */
+  }
+  .vb-pager a,
+  .vb-pager span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 1px 0.75rem 0;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    color: var(--global-text-color);
+    font-size: 0.95rem;
+    text-decoration: none !important;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .vb-pager a:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+  .vb-pager [aria-current] {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: #fff;
+    font-weight: 500;
+  }
+  .vb-pager [aria-label$='page'] {
+    font-size: 1.15rem; /* the arrows */
+  }
+  .vb-pager [aria-disabled] {
+    opacity: 0.35;
+  }
+  .vb-pager .vb-pager-dots {
+    min-width: 0;
+    border: 0;
+    padding: 0 0.15rem;
+    color: var(--global-text-color-light);
+  }
   @media (min-width: 768px) {
     .news-cards .news-cols-2 > .col {
       flex: 0 0 50%;
@@ -68,6 +122,8 @@
       class="row row-cols-1 row-cols-md-3 news-cols-3"
       {% if include.limit %}
         data-news-limit="{{ news_limit }}"
+      {% else %}
+        id="vb-news-list"
       {% endif %}
     >
       {% for item in news %}
@@ -149,6 +205,77 @@
         });
       })();
     </script>
+    {% unless include.limit %}
+      <nav class="vb-pager" id="vb-news-pager" aria-label="News pages"></nav>
+      <script>
+        // News page: split the cards into pages of 12 (4 rows of 3 on a laptop, 6 of 2 on a tablet). Every card still
+        // loads, so without JavaScript they all show; ?page=2 links to a page. Change PER_PAGE to change the size.
+        (function () {
+          var PER_PAGE = 12;
+          var list = document.getElementById('vb-news-list');
+          var pager = document.getElementById('vb-news-pager');
+          if (!list || !pager) return;
+          var cards = Array.prototype.slice.call(list.children);
+          var pages = Math.ceil(cards.length / PER_PAGE);
+          if (pages < 2) return;
+
+          function item(label, page, opts) {
+            var el = document.createElement(opts.current || opts.disabled ? 'span' : 'a');
+            el.textContent = label;
+            if (opts.name) el.setAttribute('aria-label', opts.name);
+            if (opts.current) el.setAttribute('aria-current', 'page');
+            if (opts.disabled) el.setAttribute('aria-disabled', 'true');
+            if (!opts.current && !opts.disabled) {
+              el.href = page === 1 ? location.pathname : '?page=' + page;
+              el.addEventListener('click', function (e) {
+                e.preventDefault();
+                show(page, true);
+              });
+            }
+            return el;
+          }
+
+          function render(p) {
+            pager.innerHTML = '';
+            pager.appendChild(item('\u2190', p - 1, { name: 'Previous page', disabled: p === 1 }));
+            // first, last, and the pages either side of this one (just this one on phones, so the row fits on one line)
+            var near = window.innerWidth < 480 ? 0 : 1;
+            var shown = [];
+            for (var i = 1; i <= pages; i++) {
+              if (i === 1 || i === pages || Math.abs(i - p) <= near) shown.push(i);
+            }
+            // a gap of one page shows that page rather than "…"
+            for (var j = shown.length - 1; j > 0; j--) {
+              if (shown[j] - shown[j - 1] === 2) shown.splice(j, 0, shown[j] - 1);
+            }
+            var last = 0;
+            shown.forEach(function (i) {
+              if (i - last > 1) {
+                var dots = document.createElement('span');
+                dots.className = 'vb-pager-dots';
+                dots.textContent = '\u2026';
+                pager.appendChild(dots);
+              }
+              pager.appendChild(item(String(i), i, { name: 'Page ' + i, current: i === p }));
+              last = i;
+            });
+            pager.appendChild(item('\u2192', p + 1, { name: 'Next page', disabled: p === pages }));
+          }
+
+          function show(p, scroll) {
+            p = Math.max(1, Math.min(pages, p || 1));
+            cards.forEach(function (c, i) {
+              c.hidden = Math.floor(i / PER_PAGE) + 1 !== p;
+            });
+            render(p);
+            history.replaceState(null, '', location.pathname + (p > 1 ? '?page=' + p : ''));
+            if (scroll) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          show(parseInt(new URLSearchParams(location.search).get('page'), 10) || 1, false);
+        })();
+      </script>
+    {% endunless %}
     {% if include.limit %}
       <script>
         // hide news that has expired since the site was last built, then fill the row back up from the spare
