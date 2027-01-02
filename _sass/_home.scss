@@ -140,7 +140,8 @@ body:has(.vb-hero) {
 }
 .vb-btn {
   display: inline-block;
-  padding: 10px 22px;
+  // 2px more above than below: Roboto's letters sit high in their line, so equal padding looks top-heavy
+  padding: 12px 22px 8px;
   border-radius: 999px;
   font-weight: 500;
   font-size: 0.95rem;
@@ -191,6 +192,24 @@ body:has(.vb-hero) {
   .vb-btn-ghost {
     border-color: var(--global-theme-color);
     color: var(--global-theme-color) !important;
+  }
+}
+// Phones, SIG-SAIA banner: the main button gets its own full-width row, and the three section links sit together
+// on one row below as smaller buttons, instead of wrapping unevenly over three rows
+@media (max-width: 575.98px) {
+  .vb-hero-page .vb-btns {
+    gap: 8px;
+  }
+  .vb-hero-page .vb-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px 6px;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .vb-hero-page .vb-btn-main {
+    flex-basis: 100%;
+    padding: 12px 16px 8px;
+    font-size: 0.95rem;
   }
 }
 
