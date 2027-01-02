@@ -1,0 +1,39 @@
+<figure id="vb-hrtf" aria-label="Explore HRTF upsampling">
+<style>
+#vb-hrtf{margin:1.35rem 0 1.8rem;color:inherit;container-type:inline-size;font-family:inherit}
+#vb-hrtf svg,#vb-hrtf img{width:100%;height:auto;display:block}
+#vb-hrtf .vb-controls{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap;margin:4px 0 14px;border-block:1px solid #8885;padding:3px 0}
+#vb-hrtf .vb-controls[hidden]{display:none}
+#vb-hrtf .vb-group{display:flex;align-items:center;font-size:14px;gap:4px}
+#vb-hrtf .vb-group span{margin-right:9px;opacity:.83}
+#vb-hrtf button{cursor:pointer;border:0;background:none;color:inherit;border-radius:0;min-width:40px;min-height:40px;font:inherit;line-height:1.1;padding:7px 10px;box-shadow:none;margin:0;text-transform:none}
+#vb-hrtf button:hover{background:#8881}
+#vb-hrtf button[aria-pressed=true]{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#vb-hrtf button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#vb-hrtf figcaption{font:inherit;line-height:1.5;font-size:15px;text-align:left;margin:12px 0 0}
+#vb-hrtf .vb-source{font-size:13px;opacity:.82;margin-top:6px;display:block}
+#vb-hrtf a{text-decoration:underline;text-underline-offset:2px}
+@container(max-width:640px){
+ #vb-hrtf .vb-group{width:100%;justify-content:flex-end;font-size:14px}
+ #vb-hrtf .vb-group span{margin-right:auto}
+ #vb-hrtf button{min-width:41px;min-height:42px;padding:6px 10px}
+ #vb-hrtf figcaption{font-size:14px}
+}
+@container(max-width:340px){
+ #vb-hrtf .vb-group{font-size:13px}
+ #vb-hrtf button{padding:5px 6px;min-width:34px}
+}
+</style>
+
+<div class="vb-grid"><img width="2160" height="768" src="{{ '/assets/img/projects/hrtf-grid.webp' | relative_url }}" alt="A GAN estimates HRTFs for 1,280 directions from 20 input directions around a listener."></div>
+<div class="vb-controls" hidden>
+ <div class="vb-group" role="group" aria-label="Number of input directions"><span>Input directions</span>
+ <button type="button" data-n="5">5</button><button type="button" data-n="20">20</button><button type="button" data-n="80">80</button><button type="button" data-n="320">320</button></div>
+ <div class="vb-group" role="group" aria-label="Representation of the sampling grid"><span>View</span>
+ <button type="button" data-view="sphere">Sphere</button><button type="button" data-view="cube">Cube</button><button type="button" data-view="flat">Unfolded</button></div>
+</div>
+<figcaption>
+ <span class="vb-readout" aria-live="polite" aria-atomic="true">The GAN uses HRTFs from 20 directions to estimate a set covering 1,280 directions around the listener.</span>
+</figcaption>
+<script charset="utf-8" src="{{ '/assets/js/viabal-hrtf-grid.js' | relative_url }}" defer></script>
+</figure>

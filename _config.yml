@@ -278,7 +278,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "assets/js/model-viewer/*.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "assets/js/model-viewer/*.js", "assets/js/viabal-hrtf-grid.js"]
   uglifier_args:
     harmony: true
 
