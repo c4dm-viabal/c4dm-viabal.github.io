@@ -24,6 +24,31 @@
     {% endif %}
 
     <div class="container">
+      <!-- VIABAL's home, Queen Mary and C4DM: not partners, so on every page here rather than under Partners on the home page -->
+      <div class="vb-footer-home">
+        <div class="vb-footer-logos">
+          <a href="https://www.qmul.ac.uk/" title="Queen Mary University of London">
+            <img
+              class="vb-footer-qmul"
+              src="{{ '/assets/img/logos/qmul.png' | relative_url }}"
+              alt="Queen Mary University of London"
+              width="907"
+              height="242"
+              loading="lazy"
+            >
+          </a>
+          <a href="https://c4dm.eecs.qmul.ac.uk/" title="Centre for Digital Music">
+            <img
+              class="vb-footer-c4dm"
+              src="{{ '/assets/img/logos/c4dm.png' | relative_url }}"
+              alt="Centre for Digital Music"
+              width="1024"
+              height="153"
+              loading="lazy"
+            >
+          </a>
+        </div>
+      </div>
       <!-- each part kept whole, so on a phone the footer breaks between parts, not inside them -->
       <span class="vb-nowrap"
         >&copy; Copyright {{ site.time | date: '%Y' }}

@@ -477,8 +477,10 @@ body:has(.vb-hero) {
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1rem;
+  justify-content: center;
   a {
     flex: 1 1 180px;
+    max-width: 240px; // a short row (e.g. two collaborators) stays centred instead of stretching
     display: flex;
     align-items: center;
     justify-content: center;
@@ -504,6 +506,16 @@ html[data-theme="dark"] .partner-logos a {
 }
 .vb-home h2.vb-center {
   text-align: center;
+}
+// "Funders and sponsors" / "Collaborators" above each row of logos
+.vb-logo-label {
+  margin: 1.2rem 0 0.5rem;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
 }
 .vb-home .partner-logos img {
   filter: grayscale(1);
@@ -1398,10 +1410,21 @@ body:has(.vb-hero-page) .post-header {
 }
 
 // "Applications closed" on old job adverts, in the News list and on the article itself
+// "Applications closed": a small grey pill after the date (it moves under the date, lined up on the left, if the
+// card is too narrow for both)
+.news-card-date,
+.vb-news-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+}
 .vb-closed {
   display: inline-block;
-  margin: 0 0 0.5rem;
-  padding: 0.1rem 0.55rem;
+  margin: 0;
+  padding: 0.05rem 0.5rem 0;
+  line-height: 1.5;
+  vertical-align: 1px;
   border: 1px solid var(--global-divider-color);
   border-radius: 999px;
   color: var(--global-text-color-light);
@@ -1491,4 +1514,41 @@ body:has(.vb-hero-page) article li {
 article:has(#vb-openings) > p:first-child {
   margin-bottom: 0;
   font-size: 1.1rem;
+}
+
+// Footer: Queen Mary and C4DM logos above the copyright, on every page
+.vb-footer-home {
+  margin-bottom: 1.3rem;
+}
+.vb-footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2.2rem;
+  img {
+    display: block;
+    width: auto;
+  }
+  .vb-footer-qmul {
+    height: 46px;
+  }
+  .vb-footer-c4dm {
+    height: 26px;
+  }
+}
+// dark mode: the Queen Mary logo in white (C4DM's logo has its own white panel, so it works as it is)
+html[data-theme="dark"] .vb-footer-qmul {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 575.98px) {
+  .vb-footer-logos {
+    gap: 0.9rem 1.6rem;
+    .vb-footer-qmul {
+      height: 40px;
+    }
+    .vb-footer-c4dm {
+      height: 22px;
+    }
+  }
 }

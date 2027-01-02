@@ -7,26 +7,28 @@ layout: default
 {% endcomment %}
 <div class="post vb-news-item">
   <header class="post-header">
-    {% if page.expires %}
-      {% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
-      {% assign expires = page.expires | date: '%Y%m%d' | plus: 0 %}
-      <span
-        class="vb-closed"
-        data-expires="{{ page.expires | date: '%Y-%m-%d' }}"
-        {% if expires >= today %}
-          hidden
-        {% endif %}
-      >
-        Applications closed
-      </span>
-      <script>
-        (function () {
-          var el = document.currentScript.previousElementSibling;
-          if (el.getAttribute('data-expires') < new Date().toISOString().slice(0, 10)) el.hidden = false;
-        })();
-      </script>
-    {% endif %}
-    <p class="vb-news-date">{{ page.date | date: '%-d %B %Y' }}</p>
+    <p class="vb-news-date">
+      {{ page.date | date: '%-d %B %Y' }}
+      {% if page.expires %}
+        {% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
+        {% assign expires = page.expires | date: '%Y%m%d' | plus: 0 %}
+        <span
+          class="vb-closed"
+          data-expires="{{ page.expires | date: '%Y-%m-%d' }}"
+          {% if expires >= today %}
+            hidden
+          {% endif %}
+        >
+          Applications closed
+        </span>
+        <script>
+          (function () {
+            var el = document.currentScript.previousElementSibling;
+            if (el.getAttribute('data-expires') < new Date().toISOString().slice(0, 10)) el.hidden = false;
+          })();
+        </script>
+      {% endif %}
+    </p>
     <h1 class="post-title">{{ page.title }}</h1>
   </header>
 

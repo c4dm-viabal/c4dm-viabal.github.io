@@ -175,18 +175,20 @@
                   >
                 {% endif %}
                 <div class="card-body">
-                  {% if item.expires %}
-                    <span
-                      class="vb-closed"
-                      data-expires="{{ item.expires | date: '%Y-%m-%d' }}"
-                      {% if expires == 0 or expires >= today %}
-                        hidden
-                      {% endif %}
-                    >
-                      Applications closed
-                    </span>
-                  {% endif %}
-                  <p class="news-card-date">{{ item.date | date: '%-d %B %Y' }}</p>
+                  <p class="news-card-date">
+                    {{ item.date | date: '%-d %B %Y' }}
+                    {% if item.expires %}
+                      <span
+                        class="vb-closed"
+                        data-expires="{{ item.expires | date: '%Y-%m-%d' }}"
+                        {% if expires == 0 or expires >= today %}
+                          hidden
+                        {% endif %}
+                      >
+                        Applications closed
+                      </span>
+                    {% endif %}
+                  </p>
                   <h2 class="card-title">{{ item.title }}</h2>
                   <p class="card-text">{{ item.excerpt | strip_html | truncatewords: 30 }}</p>
                 </div>
@@ -200,9 +202,22 @@
       // show "Applications closed" on adverts whose closing date has passed since the site was last built
       (function () {
         var today = new Date().toISOString().slice(0, 10);
-        document.querySelectorAll('.vb-closed[data-expires]').forEach(function (el) {
+        var labels = Array.prototype.slice.call(document.querySelectorAll('.news-cards .vb-closed[data-expires]'));
+        labels.forEach(function (el) {
           if (el.getAttribute('data-expires') < today) el.hidden = false;
         });
+        // keep the label on the same line as the date: where "Applications closed" won't fit, it just says "Closed"
+        function fit() {
+          labels.forEach(function (el) {
+            if (el.hidden || !el.offsetParent) return;
+            el.textContent = 'Applications closed';
+            if (el.getBoundingClientRect().top - el.parentNode.getBoundingClientRect().top > 4) el.textContent = 'Closed';
+          });
+        }
+        fit();
+        window.addEventListener('resize', fit);
+        window.addEventListener('load', fit); // again once the font has loaded
+        window.vbFitClosed = fit; // the News page's page numbers call this after showing a page
       })();
     </script>
     {% unless include.limit %}
@@ -268,6 +283,7 @@
               c.hidden = Math.floor(i / PER_PAGE) + 1 !== p;
             });
             render(p);
+            if (window.vbFitClosed) window.vbFitClosed();
             history.replaceState(null, '', location.pathname + (p > 1 ? '?page=' + p : ''));
             if (scroll) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
