@@ -50,10 +50,10 @@
         </div>
       </div>
       <script>
-        // the scrollbar's width, for the full-width banners (see --vb-sb in _home.scss)
+        // minus half the scrollbar's width, for the full-width banners (see --vb-sbh in _home.scss)
         (function () {
           function sb() {
-            document.documentElement.style.setProperty('--vb-sb', window.innerWidth - document.documentElement.clientWidth + 'px');
+            document.documentElement.style.setProperty('--vb-sbh', -(window.innerWidth - document.documentElement.clientWidth) / 2 + 'px');
           }
           sb();
           window.addEventListener('resize', sb);

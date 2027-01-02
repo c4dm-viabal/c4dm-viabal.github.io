@@ -83,14 +83,15 @@ body:has(.vb-hero) {
   overflow-x: clip;
 }
 // 100vw counts the scrollbar where a browser shows one (e.g. a Mac with a mouse), which pushed the banner half a
-// scrollbar past the left edge and its text out of line with the page. The footer script measures the scrollbar into
-// --vb-sb; the default is written as a calculation because the build's minifier breaks a bare 0px.
+// scrollbar past the left edge and its text out of line with the page. The footer script puts minus half the
+// scrollbar's width into --vb-sbh. Written with minus signs only: the build's minifier strips the spaces around a plus
+// inside calc(), which breaks the rule; and the default is a calculation because it also turns a bare 0px into 0.
 :root {
-  --vb-sb: calc(100vw - 100vw);
+  --vb-sbh: calc(100vw - 100vw);
 }
 .vb-hero {
   position: relative;
-  margin: -3rem calc(50% - 50vw + var(--vb-sb) / 2) 0;
+  margin: -3rem calc(50% - 50vw - var(--vb-sbh)) 0;
   height: min(50vh, 420px); // the same height as the SIG-SAIA banner
   min-height: 360px;
   overflow: hidden;
@@ -659,7 +660,7 @@ html[data-theme="dark"] .partner-logos a {
     font: inherit;
     font-size: 1rem;
     min-height: 44px;
-    padding: calc(0.55rem + 1px) 1rem calc(0.55rem - 1px); // text centred: Roboto sits slightly high
+    padding: 9.8px 1rem 7.8px; // text centred: Roboto sits slightly high (plain numbers: the minifier breaks calc with a plus)
     border: 1px solid var(--global-divider-color);
     border-radius: 999px;
     background: var(--global-bg-color);
@@ -706,7 +707,7 @@ html[data-theme="dark"] .partner-logos a {
     input,
     button {
       min-height: 46px;
-      padding: calc(0.6rem + 1px) 0.9rem calc(0.6rem - 1px);
+      padding: 10.6px 0.9rem 8.6px;
       font-size: 1rem;
     }
     select {
